@@ -1,0 +1,60 @@
+{
+  "lepakshi": [
+    {
+      "file": "Basavanna.JPG",
+      "source_id": "LP1",
+      "subject": "Nandi sculpture"
+    },
+    {
+      "file": "Nandi Bull Lepakshi.jpg",
+      "source_id": "LP1",
+      "subject": "Nandi sculpture"
+    }
+  ],
+  "thousand": [
+    {
+      "file": "Nandi-Thousand pillar temple.jpg",
+      "source_id": "P3",
+      "subject": "Nandi sculpture"
+    },
+    {
+      "file": "Statue of Nandi at the Thousand Pillar Temple 01.jpg",
+      "source_id": "P3",
+      "subject": "Nandi sculpture"
+    }
+  ],
+  "bull": [
+    {
+      "file": "The Bull Temple.jpg",
+      "source_id": "D2",
+      "subject": "Nandi sculpture"
+    },
+    {
+      "file": "Basavngudi Bull Temple Nandi.JPG",
+      "source_id": "D2",
+      "subject": "Nandi sculpture"
+    }
+  ],
+  "ramappa": [
+    {
+      "file": "Ramappa Temple by Varsha Bhargavi Kondapalli 31.jpg",
+      "source_id": "R3",
+      "subject": "Dancer or bracket figure"
+    },
+    {
+      "file": "Ramappa Temple by Varsha Bhargavi Kondapalli 22.jpg",
+      "source_id": "R3",
+      "subject": "Dancer or bracket figure"
+    },
+    {
+      "file": "Ramappa Temple by Varsha Bhargavi Kondapalli 21 (cropped).jpg",
+      "source_id": "R3",
+      "subject": "Dancer or bracket figure"
+    },
+    {
+      "file": "Madanika Sculptures at Ramappa Temple, Palampet, Telangana.png",
+      "source_id": "R3",
+      "subject": "Dancer or bracket figure"
+    }
+  ]
+}

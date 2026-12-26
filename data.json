@@ -1,4 +1,1083 @@
 [
- {"id":"birla","name":"Birla Mandir","city":"Hyderabad","region":"Telangana","deity":"Venkateswara","lat":17.40606,"lon":78.4692,"period":"1976","profile":[{"id":"B1","type":"Historical evidence","title":"Construction and consecration","text":"Built in 1976 by the Birlas after nearly ten years of construction, the shrine was consecrated by Swami Ranganathananda.","source":"Hyderabad District, Government of Telangana","url":"https://hyderabad.telangana.gov.in/tourist-place/birla-mandir/"},{"id":"B2","type":"Historical evidence","title":"Architecture","text":"The temple combines South Indian and Utkal architectural elements and uses white marble brought from Rajasthan.","source":"Hyderabad District, Government of Telangana","url":"https://hyderabad.telangana.gov.in/tourist-place/birla-mandir/"},{"id":"B3","type":"Sacred tradition","title":"Presiding deity","text":"The principal deity is Vishnu in the form of Sri Venkateswara.","source":"Hyderabad District, Government of Telangana","url":"https://hyderabad.telangana.gov.in/tourist-place/birla-mandir/"}],"locationSource":"https://mapcarta.com/W105726070"},
- {"id":"brihadisvara","name":"Brihadisvara Temple","city":"Thanjavur","region":"Tamil Nadu","deity":"Shiva","lat":10.783861,"lon":79.131583,"period":"1010 CE","profile":[{"id":"T1","type":"Historical evidence","title":"Chola construction","text":"The monument dates to 1010 CE and was built under the Chola emperor Rajaraja I.","source":"National Mission on Monuments and Antiquities, training manual p.38","url":"https://nmma.nic.in/nmma/NAS1/nmma_doc/NMMA_Training_Manual_English.pdf#page=38"},{"id":"T2","type":"Historical evidence","title":"The lamp economy","text":"Inscription 64 describes a shepherd receiving 69 ewes from a royal donation and 27 purchased ewes, totaling 96, to provide ghee for a temple lamp.","source":"South Indian Inscriptions II.64, DHARMA digital edition","url":"https://dharmalekha.info/texts/INSSIIv02p0i0064"},{"id":"T3","type":"Historical evidence","title":"Daily supply","text":"Inscription 63 records the allocation of livestock for lamps and a daily requirement of one urakku of ghee per lamp.","source":"South Indian Inscriptions II.63, DHARMA digital edition","url":"https://dharmalekha.info/texts/INSSIIv02p0i0063"}],"locationSource":"https://whc.unesco.org/en/list/250/maps/","reconstruction":{"donated":69,"purchased":27,"total":96,"source":"T2"}}
+  {
+    "id": "birla",
+    "name": "Birla Mandir",
+    "city": "Hyderabad",
+    "region": "Telangana",
+    "deity": "Venkateswara",
+    "lat": 17.40606,
+    "lon": 78.4692,
+    "period": "1976",
+    "profile": [
+      {
+        "id": "B1",
+        "type": "Historical evidence",
+        "title": "Construction and consecration",
+        "text": "Built in 1976 by the Birlas after nearly ten years of construction, the shrine was consecrated by Swami Ranganathananda.",
+        "source": "Hyderabad District, Government of Telangana",
+        "url": "https://hyderabad.telangana.gov.in/tourist-place/birla-mandir/",
+        "section": "history",
+        "year": 1976
+      },
+      {
+        "id": "B2",
+        "type": "Historical evidence",
+        "title": "Architecture",
+        "text": "The temple combines South Indian and Utkal architectural elements and uses white marble brought from Rajasthan.",
+        "source": "Hyderabad District, Government of Telangana",
+        "url": "https://hyderabad.telangana.gov.in/tourist-place/birla-mandir/",
+        "section": "architecture"
+      },
+      {
+        "id": "B3",
+        "type": "Sacred tradition",
+        "title": "Presiding deity",
+        "text": "The principal deity is Vishnu in the form of Sri Venkateswara.",
+        "source": "Hyderabad District, Government of Telangana",
+        "url": "https://hyderabad.telangana.gov.in/tourist-place/birla-mandir/",
+        "section": "tradition"
+      }
+    ],
+    "locationSource": "https://mapcarta.com/W105726070",
+    "area": "hyderabad",
+    "summary": "A marble shrine overlooking Hyderabad, combining architectural traditions.",
+    "photos": [
+      "A white Marble stone Birla Mandir Hyderabad Telangana.jpg"
+    ]
+  },
+  {
+    "id": "brihadisvara",
+    "name": "Brihadisvara Temple",
+    "city": "Thanjavur",
+    "region": "Tamil Nadu",
+    "deity": "Shiva",
+    "lat": 10.783861,
+    "lon": 79.131583,
+    "period": "1010 CE",
+    "profile": [
+      {
+        "id": "T1",
+        "type": "Historical evidence",
+        "title": "Chola construction",
+        "text": "The monument dates to 1010 CE and was built under the Chola emperor Rajaraja I.",
+        "source": "National Mission on Monuments and Antiquities, training manual p.38",
+        "url": "https://nmma.nic.in/nmma/NAS1/nmma_doc/NMMA_Training_Manual_English.pdf#page=38",
+        "section": "history",
+        "year": 1010
+      },
+      {
+        "id": "T2",
+        "type": "Historical evidence",
+        "title": "The lamp economy",
+        "text": "Inscription 64 describes a shepherd receiving 69 ewes from a royal donation and 27 purchased ewes, totaling 96, to provide ghee for a temple lamp.",
+        "source": "South Indian Inscriptions II.64, DHARMA digital edition",
+        "url": "https://dharmalekha.info/texts/INSSIIv02p0i0064",
+        "section": "inscriptions"
+      },
+      {
+        "id": "T3",
+        "type": "Historical evidence",
+        "title": "Daily supply",
+        "text": "Inscription 63 records the allocation of livestock for lamps and a daily requirement of one urakku of ghee per lamp.",
+        "source": "South Indian Inscriptions II.63, DHARMA digital edition",
+        "url": "https://dharmalekha.info/texts/INSSIIv02p0i0063",
+        "section": "inscriptions"
+      },
+      {
+        "id": "T4",
+        "type": "Historical evidence",
+        "title": "World Heritage recognition",
+        "text": "UNESCO first inscribed the Thanjavur complex on the World Heritage List in 1987; two additional Chola temples joined the property in 2004.",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/document/216408",
+        "section": "history",
+        "year": 1987
+      }
+    ],
+    "locationSource": "https://whc.unesco.org/en/list/250/maps/",
+    "reconstruction": {
+      "donated": 69,
+      "purchased": 27,
+      "total": 96,
+      "source": "T2"
+    },
+    "area": "thanjavur",
+    "summary": "A Chola monument with records of a complex temple economy.",
+    "photos": [
+      "Great Living Chola Temple, Brihadisvara Temple, Thanjavur, Tamil Nadu.jpg"
+    ]
+  },
+  {
+    "id": "keesara",
+    "name": "Keesaragutta Temple",
+    "city": "Keesara",
+    "region": "Telangana",
+    "deity": "Shiva",
+    "lat": 17.52894,
+    "lon": 78.68916,
+    "period": "Founding date not established",
+    "locationSource": "https://darshansaathi.com/temples/keesaragutta-sri-ramalingeswara-swamy-temple",
+    "area": "hyderabad",
+    "summary": "A hill shrine whose living traditions connect Rama, Hanuman and Shiva.",
+    "profile": [
+      {
+        "id": "K1",
+        "type": "Sacred tradition",
+        "title": "Ramalingeswara tradition",
+        "text": "Local tradition connects the shrine with Rama installing a Shiva linga after his victory over Ravana. This is a sacred account, not a dated historical finding.",
+        "source": "Medchal Malkajgiri District",
+        "url": "https://medchal-malkajgiri.telangana.gov.in/tourist-place/keesaragutta-temple/",
+        "section": "tradition"
+      },
+      {
+        "id": "K2",
+        "type": "Sacred tradition",
+        "title": "The legend of the lingas",
+        "text": "The local account describes Hanuman bringing 101 lingas from Varanasi and scattering them when he arrived after the installation. The tradition associates the name Ramalingeswara with Rama.",
+        "source": "Telangana Tourism",
+        "url": "https://www.tourism.telangana.gov.in/attractions/keesaragutta-temple",
+        "section": "tradition"
+      },
+      {
+        "id": "K3",
+        "type": "Festival tradition",
+        "title": "Shivaratri",
+        "text": "Shivaratri is a major devotional occasion at the hill shrine. The exact upcoming temple schedule is not verified here.",
+        "source": "Telangana Tourism",
+        "url": "https://www.tourism.telangana.gov.in/attractions/keesaragutta-temple",
+        "section": "festivals"
+      },
+      {
+        "id": "K4",
+        "type": "Historical evidence",
+        "title": "Temple setting",
+        "text": "The shrine is on a hill at Keesara in Medchal Malkajgiri district. The cited sources do not establish a precise founding year.",
+        "source": "Medchal Malkajgiri District",
+        "url": "https://medchal-malkajgiri.telangana.gov.in/tourist-place/keesaragutta-temple/",
+        "section": "architecture"
+      }
+    ],
+    "scriptureNote": "The district website describes traditional literature, but does not identify an exact chapter or verse. A Ramayana connection in local tradition is not evidence that the present temple is named in the epic.",
+    "photos": [
+      "Keesaragutta Temple.jpg"
+    ]
+  },
+  {
+    "id": "chilkur",
+    "name": "Chilkur Balaji Temple",
+    "city": "Chilkur",
+    "region": "Telangana",
+    "deity": "Venkateswara",
+    "lat": 17.360224,
+    "lon": 78.298615,
+    "period": "Historic shrine; date uncertain",
+    "locationSource": "https://www.latlong.net/place/chilkur-balaji-temple-hyderabad-telangana-india-6607.html",
+    "area": "hyderabad",
+    "summary": "A Venkateswara shrine near Osman Sagar with a distinctive devotional tradition.",
+    "profile": [
+      {
+        "id": "C1",
+        "type": "Historical evidence",
+        "title": "Historical attribution",
+        "text": "District tourism associates the temple with the time of Akkanna and Madanna and estimates its age from the architecture. The precise construction date is not established.",
+        "source": "Ranga Reddy District",
+        "url": "https://rangareddy.telangana.gov.in/tourist-place/chilkur-balaji-temple/",
+        "section": "history"
+      },
+      {
+        "id": "C2",
+        "type": "Sacred tradition",
+        "title": "Discovery tradition",
+        "text": "A local sacred account describes a devotee unable to travel to Tirupati finding the deity with Sridevi and Bhoodevi after a dream.",
+        "source": "Ranga Reddy District",
+        "url": "https://rangareddy.telangana.gov.in/tourist-place/chilkur-balaji-temple/",
+        "section": "tradition"
+      },
+      {
+        "id": "C3",
+        "type": "Historical evidence",
+        "title": "Rajya Lakshmi installation",
+        "text": "District records describe the installation of the goddess image in 1963, later associated with the name Rajya Lakshmi.",
+        "source": "Ranga Reddy District",
+        "url": "https://rangareddy.telangana.gov.in/tourist-place/chilkur-balaji-temple/",
+        "section": "history",
+        "year": 1963
+      },
+      {
+        "id": "C4",
+        "type": "Festival tradition",
+        "title": "Annual celebrations",
+        "text": "The district lists Poolangi, Annakota and Brahmotsavams among important occasions. Upcoming civil-calendar dates require confirmation.",
+        "source": "Ranga Reddy District",
+        "url": "https://rangareddy.telangana.gov.in/tourist-place/chilkur-balaji-temple/",
+        "section": "festivals"
+      }
+    ],
+    "photos": [
+      "Balaji temple, chilkoor.jpg"
+    ]
+  },
+  {
+    "id": "yadadri",
+    "name": "Yadadri Lakshmi Narasimha Temple",
+    "city": "Yadagirigutta",
+    "region": "Telangana",
+    "deity": "Narasimha",
+    "lat": 17.58892,
+    "lon": 78.94425,
+    "period": "Founding date not established",
+    "locationSource": "https://mapcarta.com/W204532940",
+    "area": "hyderabad",
+    "summary": "A hill and cave pilgrimage associated with the devotion of sage Yadarshi.",
+    "profile": [
+      {
+        "id": "Y1",
+        "type": "Sacred tradition",
+        "title": "Yadarshi's penance",
+        "text": "Telangana Tourism recounts a tradition of sage Yadarshi meditating in a cave and receiving a vision of Narasimha.",
+        "source": "Telangana Tourism",
+        "url": "https://tourism.telangana.gov.in/destinations/yadadri-bhuvanagiri",
+        "section": "tradition"
+      },
+      {
+        "id": "Y2",
+        "type": "Sacred tradition",
+        "title": "Puranic tradition",
+        "text": "The tourism account associates the story with Puranic tradition but does not identify a precise Purana passage.",
+        "source": "Telangana Tourism",
+        "url": "https://tourism.telangana.gov.in/destinations/yadadri-bhuvanagiri",
+        "section": "scriptures"
+      }
+    ],
+    "scriptureNote": "A Puranic attribution is reported in the tourism source; an exact text, chapter and verse remain unverified.",
+    "photos": [
+      "Yadadri Temple on the hilltop.jpg"
+    ]
+  },
+  {
+    "id": "ramappa",
+    "name": "Kakatiya Rudreshwara (Ramappa) Temple",
+    "city": "Palampet",
+    "region": "Telangana",
+    "deity": "Shiva",
+    "lat": 18.259133,
+    "lon": 79.943206,
+    "period": "1213 CE onward",
+    "locationSource": "https://whc.unesco.org/en/list/1570/maps/",
+    "area": "warangal",
+    "summary": "A Kakatiya temple celebrated for its engineering and sculpture.",
+    "profile": [
+      {
+        "id": "R1",
+        "type": "Historical evidence",
+        "title": "Construction begins",
+        "text": "UNESCO dates the beginning of the sandstone temple to 1213 CE during the Kakatiya period; building is believed to have continued for about four decades.",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1570/",
+        "section": "history",
+        "year": 1213
+      },
+      {
+        "id": "R2",
+        "type": "Historical evidence",
+        "title": "Lightweight roof",
+        "text": "The stepped vimana uses porous, lightweight bricks to reduce loading on the roof structure.",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1570/",
+        "section": "architecture"
+      },
+      {
+        "id": "R3",
+        "type": "Historical evidence",
+        "title": "Sculptural tradition",
+        "text": "The sculptural program preserves evidence of regional dance and Kakatiya artistic techniques; polished dolerite bracket figures are notable.",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1570/",
+        "section": "architecture"
+      },
+      {
+        "id": "R4",
+        "type": "Historical evidence",
+        "title": "Protected monument",
+        "text": "UNESCO records national protection beginning in 1914 and conservation by the Archaeological Survey of India.",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1570/",
+        "section": "history",
+        "year": 1914
+      },
+      {
+        "id": "R5",
+        "type": "Historical evidence",
+        "title": "World Heritage inscription",
+        "text": "UNESCO lists the property as a World Heritage site from 2021.",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1570/",
+        "section": "history",
+        "year": 2021
+      },
+      {
+        "id": "R6",
+        "type": "Historical evidence",
+        "title": "Nartaki bracket — raised arms and musicians",
+        "text": "The Ramappa nomination dossier illustrates a female dancer in a three-bend (tribhanga) stance with both arms overhead, one leg bent, and two smaller accompanying musicians at the base. See photograph 2.36 (printed page 73).",
+        "source": "Ramappa Temple nomination dossier, UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/document/172291#page=38",
+        "section": "architecture"
+      },
+      {
+        "id": "R7",
+        "type": "Historical evidence",
+        "title": "Nartaki bracket — one raised arm",
+        "text": "The dossier illustrates another dancer with one bent leg crossed over the supporting leg, one hand near the chest, the other lifted overhead, and a pair of drummers below. See photograph 2.35 (printed page 71).",
+        "source": "Ramappa Temple nomination dossier, UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/document/172291#page=37",
+        "section": "architecture"
+      }
+    ],
+    "scriptureNote": "UNESCO describes siting principles derived from dharmic texts, not a direct mention of this specific temple in a Veda or Purana.",
+    "photos": [
+      "Ramappa Temple Palampet.jpg"
+    ]
+  },
+  {
+    "id": "thousand",
+    "name": "Thousand Pillar Temple",
+    "city": "Hanumakonda",
+    "region": "Telangana",
+    "deity": "Shiva, Vishnu, Surya",
+    "lat": 18.003722,
+    "lon": 79.57475,
+    "period": "1163 CE",
+    "locationSource": "https://en.wikipedia.org/wiki/Thousand_Pillar_Temple",
+    "area": "warangal",
+    "summary": "A triple-shrine Kakatiya monument with a remarkable sculptural legacy.",
+    "profile": [
+      {
+        "id": "P1",
+        "type": "Historical evidence",
+        "title": "Rudradeva's temple",
+        "text": "Telangana Tourism dates the temple to 1163 CE under Rudradeva.",
+        "source": "Telangana Tourism",
+        "url": "https://tourism.telangana.gov.in/attractions/thousand-pillars-temple",
+        "section": "history",
+        "year": 1163
+      },
+      {
+        "id": "P2",
+        "type": "Historical evidence",
+        "title": "Three sanctuaries",
+        "text": "The district identifies the complex as a Trikutalayam with shrines to Shiva, Vishnu and Surya.",
+        "source": "Hanumakonda District",
+        "url": "https://hanumakonda.telangana.gov.in/tourist-place/thousand-pillar-temple/",
+        "section": "architecture"
+      },
+      {
+        "id": "P3",
+        "type": "Historical evidence",
+        "title": "Carving and design",
+        "text": "The official tourism description highlights the star-plan layout, ornamented pillars and a large monolithic Nandi.",
+        "source": "Telangana Tourism",
+        "url": "https://tourism.telangana.gov.in/attractions/thousand-pillars-temple",
+        "section": "architecture"
+      }
+    ],
+    "photos": [
+      "Thousand Pillar Temple-Warangal.jpg"
+    ]
+  },
+  {
+    "id": "bull",
+    "name": "Dodda Basavana Gudi",
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "deity": "Nandi",
+    "lat": 12.9428944,
+    "lon": 77.5682083,
+    "period": "1537 CE",
+    "locationSource": "https://en.wikipedia.org/wiki/Dodda_Basavana_Gudi",
+    "area": "bengaluru",
+    "summary": "Basavanagudi's large single-stone Nandi and annual groundnut tradition.",
+    "profile": [
+      {
+        "id": "D1",
+        "type": "Historical evidence",
+        "title": "Kempe Gowda's period",
+        "text": "Karnataka Tourism dates the construction to 1537 under Kempe Gowda I.",
+        "source": "Karnataka Tourism",
+        "url": "https://karnatakatourism.org/en/attractions/bull-temple/",
+        "section": "history",
+        "year": 1537
+      },
+      {
+        "id": "D2",
+        "type": "Historical evidence",
+        "title": "Monolithic Nandi",
+        "text": "The central Nandi figure is sculpted from one granite block; the architecture draws on Vijayanagara forms.",
+        "source": "Karnataka Tourism",
+        "url": "https://karnatakatourism.org/en/attractions/bull-temple/",
+        "section": "architecture"
+      },
+      {
+        "id": "D3",
+        "type": "Sacred tradition",
+        "title": "Groundnut-field legend",
+        "text": "A local story associates the shrine with a mysterious bull and farmers who offered their harvest to Nandi.",
+        "source": "Karnataka Tourism",
+        "url": "https://karnatakatourism.org/en/attractions/bull-temple/",
+        "section": "tradition"
+      },
+      {
+        "id": "D4",
+        "type": "Festival tradition",
+        "title": "Kadalekai Parishe",
+        "text": "The annual groundnut fair continues a harvest-offering tradition. Exact forthcoming dates should be verified locally.",
+        "source": "Karnataka Tourism",
+        "url": "https://karnatakatourism.org/en/attractions/bull-temple/",
+        "section": "festivals"
+      }
+    ],
+    "photos": [
+      "The Bull Temple.jpg"
+    ]
+  },
+  {
+    "id": "gavi",
+    "name": "Gavi Gangadhareshwara Temple",
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "deity": "Shiva",
+    "lat": 12.948194,
+    "lon": 77.563,
+    "period": "Kempe Gowda period",
+    "locationSource": "https://en.wikipedia.org/wiki/Gavi_Gangadhareshwara_Temple",
+    "area": "bengaluru",
+    "summary": "A cave shrine known for its light alignment at Makara Sankranti.",
+    "profile": [
+      {
+        "id": "G1",
+        "type": "Historical evidence",
+        "title": "Cave temple",
+        "text": "The Karnataka tourism guide attributes the structure to Kempe Gowda's reign and describes cave passages and stone monoliths.",
+        "source": "Karnataka Tourism tourist guide, pp. 88–89",
+        "url": "https://karnatakatourism.org/documents/tourist-guide.pdf#page=44",
+        "section": "history"
+      },
+      {
+        "id": "G2",
+        "type": "Historical evidence",
+        "title": "Stone discs",
+        "text": "The cave complex includes monolithic sun and moon discs and a stone umbrella.",
+        "source": "Karnataka Tourism tourist guide, pp. 88–89",
+        "url": "https://karnatakatourism.org/documents/tourist-guide.pdf#page=44",
+        "section": "architecture"
+      },
+      {
+        "id": "G3",
+        "type": "Festival tradition",
+        "title": "Makara Sankranti light",
+        "text": "The tourism guide describes sunlight passing through the horns of the stone bull to illuminate the shrine during Makara Sankranti. The future observation date and time are not verified here.",
+        "source": "Karnataka Tourism tourist guide, pp. 88–89",
+        "url": "https://karnatakatourism.org/documents/tourist-guide.pdf#page=44",
+        "section": "festivals"
+      }
+    ],
+    "photos": [
+      "Nandi (Bull) facing the Gavigangadareswara temple snactum.jpg"
+    ]
+  },
+  {
+    "id": "srisailam",
+    "name": "Srisailam Mallikarjuna Temple",
+    "city": "Srisailam",
+    "region": "Andhra Pradesh",
+    "deity": "Mallikarjuna, Bhramaramba",
+    "lat": 16.074,
+    "lon": 78.8686,
+    "period": "Ancient site; founding date unknown",
+    "locationSource": "https://isprs-archives.copernicus.org/articles/XLII-5-W1/607/2017/isprs-archives-XLII-5-W1-607-2017.pdf#page=4",
+    "area": "srisailam",
+    "summary": "The sacred mountain shrine of Mallikarjuna and Bhramaramba.",
+    "profile": [
+      {
+        "id": "S1",
+        "type": "Sacred tradition",
+        "title": "Jyotirlinga and Shakti Peetha",
+        "text": "The temple's own account identifies Mallikarjuna as a Jyotirlinga and Bhramaramba as a Shakti Peetha.",
+        "source": "Srisailam Devasthanam",
+        "url": "https://v1.srisailadevasthanam.org/en-in/about/the-temple/main-temple",
+        "section": "tradition"
+      },
+      {
+        "id": "S2",
+        "type": "Scriptural reference",
+        "title": "Śiva Purāṇa — Śatarudra-saṃhitā, ch. 42, vv. 2–4",
+        "text": "The cited passage names Mallikarjuna on Mount Srisaila in its list of twelve Jyotirlingas. It is a textual reference to the sacred site, not a construction date for the existing buildings.",
+        "source": "Śiva Purāṇa, J. L. Shastri English edition, Wisdomlib",
+        "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226438.html",
+        "section": "scriptures"
+      },
+      {
+        "id": "S3",
+        "type": "Scriptural reference",
+        "title": "Śiva Purāṇa — Koṭirudra-saṃhitā, ch. 15",
+        "text": "The chapter recounts the religious origin of the Mallikarjuna Jyotirlinga. This is scriptural narrative, not archaeological evidence.",
+        "source": "Śiva Purāṇa, J. L. Shastri English edition, Wisdomlib",
+        "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226516.html",
+        "section": "scriptures"
+      },
+      {
+        "id": "S4",
+        "type": "Historical evidence",
+        "title": "Early historical associations",
+        "text": "A 2017 architectural documentation study reports epigraphic associations with Satavahanas and architectural evidence from the Chalukya period. This does not establish a single founding date.",
+        "source": "ISPRS Archives, XLII-5/W1 (2017), §2.3.1",
+        "url": "https://isprs-archives.copernicus.org/articles/XLII-5-W1/607/2017/isprs-archives-XLII-5-W1-607-2017.pdf#page=4",
+        "section": "history"
+      },
+      {
+        "id": "S5",
+        "type": "Historical evidence",
+        "title": "Uncertain origin",
+        "text": "The temple authority explicitly says that historical evidence for the original founding is not available.",
+        "source": "Srisailam Devasthanam",
+        "url": "https://www.srisailadevasthanam.org/en-in/about/the-temple/mallikarjuna-swamy",
+        "section": "history"
+      }
+    ],
+    "scriptureNote": "Two chapter-level references documented; translations and numbering can vary by edition. No Vedic mention has been established in this profile.",
+    "photos": [
+      "Srisailam-temple-entrance.jpg"
+    ]
+  },
+  {
+    "id": "gangaikonda",
+    "name": "Brihadisvara Temple, Gangaikondacholapuram",
+    "city": "Gangaikondacholapuram",
+    "region": "Tamil Nadu",
+    "deity": "Shiva",
+    "lat": 11.206,
+    "lon": 79.449,
+    "period": "1035 CE",
+    "summary": "A Chola royal temple with a curving sanctuary tower.",
+    "locationSource": "https://whc.unesco.org/document/216408",
+    "area": "thanjavur",
+    "photos": [
+      "Gangaikonda cholapuram Temple.jpg"
+    ],
+    "profile": [
+      {
+        "id": "GC1",
+        "title": "Rajendra I’s temple",
+        "text": "UNESCO dates completion of this temple, commissioned by Rajendra I, to 1035 CE.",
+        "section": "history",
+        "type": "Historical evidence",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/250/",
+        "year": 1035
+      },
+      {
+        "id": "GC2",
+        "title": "Curving vimana",
+        "text": "The sanctuary tower rises 53 metres and has a gently curved silhouette, in contrast with the straighter tower at Thanjavur.",
+        "section": "architecture",
+        "type": "Historical evidence",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/250/"
+      },
+      {
+        "id": "GC3",
+        "title": "World Heritage recognition",
+        "text": "The complex joined the Great Living Chola Temples property in 2004.",
+        "section": "history",
+        "type": "Historical evidence",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/document/216408",
+        "year": 2004
+      }
+    ]
+  },
+  {
+    "id": "airavatesvara",
+    "name": "Airavatesvara Temple",
+    "city": "Darasuram",
+    "region": "Tamil Nadu",
+    "deity": "Shiva",
+    "lat": 10.948,
+    "lon": 79.357,
+    "period": "12th century CE",
+    "summary": "A later Chola temple known for its stone sculpture.",
+    "locationSource": "https://whc.unesco.org/document/216408",
+    "area": "thanjavur",
+    "photos": [
+      "Airavatesvara Temple, Darasuram.jpg"
+    ],
+    "profile": [
+      {
+        "id": "A1",
+        "title": "Rajaraja II’s temple",
+        "text": "UNESCO attributes the temple at Darasuram to the Chola ruler Rajaraja II.",
+        "section": "history",
+        "type": "Historical evidence",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/250/"
+      },
+      {
+        "id": "A2",
+        "title": "Sanctuary tower",
+        "text": "The complex includes a 24-metre sanctuary tower and a stone representation of Shiva.",
+        "section": "architecture",
+        "type": "Historical evidence",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/250/"
+      },
+      {
+        "id": "A3",
+        "title": "World Heritage recognition",
+        "text": "The Darasuram complex joined the Great Living Chola Temples property in 2004.",
+        "section": "history",
+        "type": "Historical evidence",
+        "source": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/document/216408",
+        "year": 2004
+      }
+    ]
+  },
+  {
+    "id": "bhadrachalam",
+    "name": "Sita Ramachandra Swamy Temple",
+    "city": "Bhadrachalam",
+    "region": "Telangana",
+    "deity": "Rama",
+    "lat": 17.6668,
+    "lon": 80.8821,
+    "period": "Historic pilgrimage",
+    "summary": "A Rama pilgrimage shrine above the Godavari, associated with the sacred geography of the Ramayana.",
+    "photos": [
+      "Bhadrachalam Temple main entrance.jpeg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:Bhadrachalam_Temple_main_entrance.jpeg",
+    "locationPrecision": "Approximate site area",
+    "area": "bhadrachalam",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "BD1",
+        "type": "Historical evidence",
+        "title": "River setting",
+        "text": "The temple stands on a hill beside the Godavari at Bhadrachalam.",
+        "source": "Bhadradri Kothagudem District, Government of Telangana",
+        "url": "https://kothagudem.telangana.gov.in/tourist-place/sri-seetha-ramachandra-swamy-devasthanam/",
+        "section": "history"
+      },
+      {
+        "id": "BD2",
+        "type": "Sacred tradition",
+        "title": "Ramayana tradition",
+        "text": "Local sacred tradition associates the surrounding region, including Parnashala, with Rama's exile; this is not evidence of the date of the present building.",
+        "source": "Bhadradri Kothagudem District, Government of Telangana",
+        "url": "https://kothagudem.telangana.gov.in/tourist-place/sri-seetha-ramachandra-swamy-devasthanam/",
+        "section": "tradition"
+      }
+    ]
+  },
+  {
+    "id": "basara",
+    "name": "Gnana Saraswati Temple",
+    "city": "Basara",
+    "region": "Telangana",
+    "deity": "Saraswati",
+    "lat": 18.8782,
+    "lon": 77.9559,
+    "period": "Living pilgrimage",
+    "summary": "A riverside shrine where families introduce children to learning through Akshara Abhyasam.",
+    "photos": [
+      "Basara Saraswathi Temple.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:Basara_Saraswathi_Temple.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "basara",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "BS1",
+        "type": "Sacred tradition",
+        "title": "First letters",
+        "text": "Families bring children for Akshara Abhyasam, a ceremony marking the start of learning, at the Saraswati shrine on the Godavari.",
+        "source": "Nirmal District, Government of Telangana",
+        "url": "https://nirmal.telangana.gov.in/tourist-place/sri-gnana-saraswathi-devasthanam-basara/",
+        "section": "tradition"
+      },
+      {
+        "id": "BS2",
+        "type": "Sacred tradition",
+        "title": "Vyasa legend",
+        "text": "Temple tradition associates the sage Vyasa with images of Saraswati, Lakshmi and Kali shaped from river sand.",
+        "source": "Telangana Tourism",
+        "url": "https://www.tourism.telangana.gov.in/attractions/basara",
+        "section": "tradition"
+      }
+    ]
+  },
+  {
+    "id": "vemulawada",
+    "name": "Raja Rajeshwara Temple",
+    "city": "Vemulawada",
+    "region": "Telangana",
+    "deity": "Shiva",
+    "lat": 18.467,
+    "lon": 78.883,
+    "period": "Chalukya-era town",
+    "summary": "The historic Chalukya capital is now a major pilgrimage centre devoted to Shiva as Rajanna.",
+    "photos": [
+      "Sri Raja Rajeshwara temple.jpg"
+    ],
+    "locationSource": "https://en.wikipedia.org/wiki/Raja_Rajeswara_Temple,_Vemulawada",
+    "locationPrecision": "Approximate site area",
+    "area": "vemulawada",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "VM1",
+        "type": "Historical evidence",
+        "title": "Chalukya capital",
+        "text": "Inscriptions document Vemulawada as the seat of a branch of the Chalukyas roughly between 750 and 973 CE. This establishes the town's history, not the founding date of the present shrine.",
+        "source": "Rajanna Sircilla District, Government of Telangana",
+        "url": "https://rajannasircilla.telangana.gov.in/tourist-place/vemulawada/",
+        "section": "history"
+      },
+      {
+        "id": "VM2",
+        "type": "Historical evidence",
+        "title": "Kannada literature",
+        "text": "The poet Pampa, associated with the court of Arikesari II, composed a Kannada rendering of the Bharata tradition.",
+        "source": "Rajanna Sircilla District, Government of Telangana",
+        "url": "https://rajannasircilla.telangana.gov.in/tourist-place/vemulawada/",
+        "section": "history"
+      },
+      {
+        "id": "VM3",
+        "type": "Festival tradition",
+        "title": "Shivaratri",
+        "text": "The Shiva shrine is popularly known as Rajanna and celebrates Maha Shivaratri.",
+        "source": "Rajanna Sircilla District, Government of Telangana",
+        "url": "https://rajannasircilla.telangana.gov.in/tourist-place/vemulawada/",
+        "section": "festivals"
+      }
+    ]
+  },
+  {
+    "id": "alampur",
+    "name": "Jogulamba & Navabrahma Temples",
+    "city": "Alampur",
+    "region": "Telangana",
+    "deity": "Jogulamba · Shiva",
+    "lat": 15.87744,
+    "lon": 78.135646,
+    "period": "7th-century complex",
+    "summary": "Early Chalukya stone temples stand near a living Shakti pilgrimage shrine.",
+    "photos": [
+      "Alampur jogulamba.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:Alampur_jogulamba.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "alampur",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "AL1",
+        "type": "Historical evidence",
+        "title": "Early Chalukya temples",
+        "text": "The nine Navabrahma Shiva shrines are associated with the early Badami Chalukyas and date broadly to the seventh century.",
+        "source": "Jogulamba Gadwal District, Government of Telangana",
+        "url": "https://gadwal.telangana.gov.in/places-of-interest/",
+        "section": "history"
+      },
+      {
+        "id": "AL2",
+        "type": "Sacred tradition",
+        "title": "Shakti Peetha",
+        "text": "Jogulamba is revered in the tradition of the eighteen Shakti Peethas.",
+        "source": "Telangana Tourism",
+        "url": "https://www.tourism.telangana.gov.in/attractions/alampur",
+        "section": "tradition"
+      },
+      {
+        "id": "AL3",
+        "type": "Historical evidence",
+        "title": "Relocated temple",
+        "text": "The nearby Sangameshwara shrine was relocated in response to submergence associated with the Srisailam dam.",
+        "source": "Telangana Tourism",
+        "url": "https://www.tourism.telangana.gov.in/attractions/alampur",
+        "section": "architecture"
+      }
+    ]
+  },
+  {
+    "id": "kolanupaka",
+    "name": "Kolanupaka Jain Temple",
+    "city": "Kolanupaka",
+    "region": "Telangana",
+    "deity": "Jain Tirthankaras",
+    "lat": 17.6986,
+    "lon": 79.0372,
+    "period": "Historic Jain centre",
+    "summary": "An important Svetambara Jain pilgrimage site within a town rich in Chalukya and Kakatiya heritage.",
+    "photos": [
+      "Kolanupaka Temple (Kulpakji Temple) Gopuram.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:Kolanupaka_Temple_(Kulpakji_Temple)_Gopuram.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "kolanupaka",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "KL1",
+        "type": "Sacred tradition",
+        "title": "Tirthankaras",
+        "text": "The shrine is important to Svetambara Jains and houses images associated with Rishabha, Neminatha and Mahavira.",
+        "source": "Yadadri Bhuvanagiri District, Government of Telangana",
+        "url": "https://yadadri.telangana.gov.in/tourist-place/kolanupaka-temple/",
+        "section": "tradition"
+      },
+      {
+        "id": "KL2",
+        "type": "Historical evidence",
+        "title": "Historical town",
+        "text": "Kolanupaka was a Jain centre associated with Chalukya and Kakatiya history; the nearby site museum preserves inscriptions and sculpture.",
+        "source": "Telangana Department of Heritage",
+        "url": "https://tgarch.telangana.gov.in/museium_info?ID=2&type=site",
+        "section": "history"
+      }
+    ]
+  },
+  {
+    "id": "warangal-fort",
+    "name": "Warangal Fort",
+    "city": "Warangal",
+    "region": "Telangana",
+    "deity": "Not applicable",
+    "lat": 17.957222,
+    "lon": 79.614444,
+    "period": "13th century · Kakatiya",
+    "summary": "The monumental gateways and carved stone remains of the Kakatiya capital.",
+    "photos": [
+      "Kakatiya Kala Thoranam, Warangal Fort.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:WARANGAL_FORT.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "warangal",
+    "kind": "heritage",
+    "profile": [
+      {
+        "id": "WF1",
+        "type": "Historical evidence",
+        "title": "Kakatiya capital",
+        "text": "Warangal served as the Kakatiya capital, and the fort's thirteenth-century development is associated with Ganapati Deva.",
+        "source": "Warangal District, Government of Telangana",
+        "url": "https://warangal.telangana.gov.in/tourist-place/warangal-fort/",
+        "section": "history"
+      },
+      {
+        "id": "WF2",
+        "type": "Historical evidence",
+        "title": "Stone gateways",
+        "text": "The fort precinct preserves four prominent carved stone gateways and sculptural remains.",
+        "source": "Warangal District, Government of Telangana",
+        "url": "https://warangal.telangana.gov.in/tourist-place/warangal-fort/",
+        "section": "architecture"
+      }
+    ]
+  },
+  {
+    "id": "bhongir",
+    "name": "Bhuvanagiri Fort",
+    "city": "Bhongir",
+    "region": "Telangana",
+    "deity": "Not applicable",
+    "lat": 17.516429,
+    "lon": 78.892542,
+    "period": "Western Chalukya association",
+    "summary": "A dramatic hill fort built around an isolated rock formation, with traditions of Chalukya and Kakatiya rule.",
+    "photos": [
+      "Bhongir-fort.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:Bhuvanagiri_Hill_Fort_Top_view_Yadadri_Bhongir_Telangana.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "bhongir",
+    "kind": "heritage",
+    "profile": [
+      {
+        "id": "BF1",
+        "type": "Historical evidence",
+        "title": "Rock fortress",
+        "text": "The district describes the fort as occupying an isolated rock and attributes it to Western Chalukya ruler Vikramaditya VI.",
+        "source": "Yadadri Bhuvanagiri District, Government of Telangana",
+        "url": "https://yadadri.telangana.gov.in/history/",
+        "section": "history"
+      },
+      {
+        "id": "BF2",
+        "type": "Historical evidence",
+        "title": "Later rulers",
+        "text": "The district's historical account associates Bhuvanagiri with the Kakatiya rulers Rudramadevi and Prataparudra.",
+        "source": "Yadadri Bhuvanagiri District, Government of Telangana",
+        "url": "https://yadadri.telangana.gov.in/history/",
+        "section": "history"
+      }
+    ]
+  },
+  {
+    "id": "kondagattu",
+    "name": "Kondagattu Anjaneya Temple",
+    "city": "Kondagattu",
+    "region": "Telangana",
+    "deity": "Hanuman",
+    "lat": 18.679451,
+    "lon": 78.922902,
+    "period": "Living pilgrimage",
+    "summary": "A hill and forest shrine dedicated to Anjaneya, with a local cowherd tradition.",
+    "photos": [
+      "KONDAGATTU ANJANEYA SWAMI TEMPLE.jpg"
+    ],
+    "locationSource": "https://holyshrines.in/sri-anjaneya-swamy-temple-kondagattu/",
+    "locationPrecision": "Approximate site area",
+    "area": "kondagattu",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "KD1",
+        "type": "Sacred tradition",
+        "title": "Local origin tradition",
+        "text": "The district's account describes the deity as self-manifested and relates a story involving a cowherd.",
+        "source": "Jagtial District, Government of Telangana",
+        "url": "https://jagtial.telangana.gov.in/tourist-place/kondagattu/",
+        "section": "tradition"
+      },
+      {
+        "id": "KD2",
+        "type": "Sacred tradition",
+        "title": "Worship tradition",
+        "text": "The hill shrine follows a Vaishnava Agama worship tradition according to the district account.",
+        "source": "Jagtial District, Government of Telangana",
+        "url": "https://jagtial.telangana.gov.in/tourist-place/kondagattu/",
+        "section": "tradition"
+      }
+    ]
+  },
+  {
+    "id": "hampi",
+    "name": "Virupaksha Temple",
+    "city": "Hampi",
+    "region": "Karnataka",
+    "deity": "Shiva",
+    "lat": 15.335258,
+    "lon": 76.458682,
+    "period": "Vijayanagara · 16th century expansion",
+    "summary": "A living temple within Hampi, with monumental gateways, pillared halls and a historic bazaar.",
+    "photos": [
+      "Virupaksha Temple Complex, Hampi.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:Virupaksha_temple,_Virupakshapuram_Hampi_Karnataka.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "hampi",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "HM1",
+        "type": "Historical evidence",
+        "title": "Expansion",
+        "text": "An older shrine was enlarged during the early sixteenth century, within the Vijayanagara historical setting.",
+        "source": "UNESCO heritage documentation",
+        "url": "https://whc.unesco.org/document/162842#page=117",
+        "section": "history"
+      },
+      {
+        "id": "HM2",
+        "type": "Historical evidence",
+        "title": "Courts and bazaar",
+        "text": "The temple's courts, monumental entrances and pillared spaces are part of a wider precinct associated with the temple bazaar.",
+        "source": "UNESCO heritage documentation",
+        "url": "https://whc.unesco.org/document/218299#page=165",
+        "section": "architecture"
+      }
+    ]
+  },
+  {
+    "id": "pattadakal",
+    "name": "Pattadakal Group of Monuments",
+    "city": "Pattadakal",
+    "region": "Karnataka",
+    "deity": "Hindu · Jain",
+    "lat": 15.950194,
+    "lon": 75.815611,
+    "period": "7th–8th century · Chalukya",
+    "summary": "A Chalukya temple group bringing northern and southern architectural traditions together.",
+    "photos": [
+      "Pattadakal Temple Complex.jpg"
+    ],
+    "locationSource": "https://whc.unesco.org/en/list/239/maps/",
+    "locationPrecision": "Approximate site area",
+    "area": "pattadakal",
+    "kind": "complex",
+    "profile": [
+      {
+        "id": "PT1",
+        "type": "Historical evidence",
+        "title": "Architectural traditions",
+        "text": "The monument group dates to the seventh and eighth centuries and includes nine Hindu temples and a Jain sanctuary. It combines northern and southern temple architectural forms.",
+        "source": "Ministry of Culture, Government of India",
+        "url": "https://culture.gov.in/group-monuments-pattadakal",
+        "section": "architecture"
+      },
+      {
+        "id": "PT2",
+        "type": "Historical evidence",
+        "title": "Royal patronage",
+        "text": "Queen Lokamahadevi commissioned the Virupaksha temple around 740 CE.",
+        "source": "Ministry of Culture, Government of India",
+        "url": "https://culture.gov.in/group-monuments-pattadakal",
+        "section": "history",
+        "year": 740
+      }
+    ]
+  },
+  {
+    "id": "lepakshi",
+    "name": "Veerabhadra Temple",
+    "city": "Lepakshi",
+    "region": "Andhra Pradesh",
+    "deity": "Veerabhadra",
+    "lat": 13.806274,
+    "lon": 77.610039,
+    "period": "Vijayanagara",
+    "summary": "A Vijayanagara-period complex celebrated for its carved pillars, murals and enormous monolithic Nandi.",
+    "photos": [
+      "AP Lepakshi Veerabhadra Temple.jpg"
+    ],
+    "locationSource": "https://commons.wikimedia.org/wiki/File:AP_Lepakshi_Veerabhadra_Temple.jpg",
+    "locationPrecision": "Approximate site area",
+    "area": "lepakshi",
+    "kind": "temple",
+    "profile": [
+      {
+        "id": "LP1",
+        "type": "Historical evidence",
+        "title": "Pillars and Nandi",
+        "text": "Lepakshi's attractions include a pillar famously described as hanging and a separate monolithic Nandi sculpture.",
+        "source": "Incredible India",
+        "url": "https://www.incredibleindia.gov.in/en/rural-tourism/lepakshi",
+        "section": "architecture"
+      },
+      {
+        "id": "LP2",
+        "type": "Historical evidence",
+        "title": "Heritage status",
+        "text": "The Sri Veerabhadra Temple and monolithic bull were added to India's UNESCO Tentative List in 2022; this is not World Heritage inscription.",
+        "source": "UNESCO Tentative Lists",
+        "url": "https://whc.unesco.org/en/tentativelists/6607/",
+        "section": "history",
+        "year": 2022
+      }
+    ]
+  }
 ]

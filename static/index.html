@@ -1,6 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kshetra — Living Heritage</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/style.css"></head><body>
-<header><a class="brand" href="/">क्षेत्र <span>KS H E T R A</span></a><div id="status">Checking connection…</div></header>
-<main><section class="intro"><p class="eyebrow">THE LIVING HERITAGE OF BHARAT</p><h1>Every temple<br>has a story.</h1><p>Explore India's sacred places through evidence, traditions and the voices of its languages.</p></section>
-<section class="workspace"><aside><h2>Explore</h2><input id="filter" placeholder="Search temples or deities" aria-label="Search temples"><div id="temples"></div><p class="muted">Curated checkpoint collection. More temples and source records will be added.</p></aside><div id="map" aria-label="Map of curated heritage sites"></div></section>
-<section id="detail"></section><footer>Geographic data © OpenStreetMap contributors · Historical evidence linked in each profile · Kshetra prototype</footer></main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kshetra — The Living Heritage of Bharat</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="#explore"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Kshetra<small>THE LIVING HERITAGE OF BHARAT</small></span></a>
+ <nav><a class="nav-active" href="#explore">Atlas</a><button id="navLens" class="nav-lens">Kshetra Lens</button><button id="navGuide" class="nav-lens">AI Map Guide</button><a id="navConnections" href="#connections">Heritage Trails</a></nav>
+ <div><div id="status" class="status" role="status">Connecting…</div><div id="accessPanel" hidden><label for="accessCode">Project access code</label><input id="accessCode" type="password" autocomplete="off"></div></div>
+</header>
+<main>
+ <section id="explore" class="atlas diorama">
+  <div class="scene-title"><p class="kicker">— INTERACTIVE 3D DIORAMA</p><h1>Sacred Geography</h1><p id="mapMode">Telangana atlas</p></div>
+  <aside class="results">
+   <div class="results-heading"><div><p class="kicker">DIRECTORY</p><h2>Temples &amp; Sites</h2></div><button id="collapseDirectory" class="secondary" aria-label="Collapse directory" aria-expanded="true">‹</button></div>
+   <div class="directory-filters"><input id="filter" placeholder="Filter by name or place…" autocomplete="off" aria-label="Filter temples">
+    <div class="filter-grid"><select id="state" aria-label="State"><option value="telangana">Telangana</option><option value="all">All states</option><option value="karnataka">Karnataka</option><option value="tamil-nadu">Tamil Nadu</option><option value="andhra-pradesh">Andhra Pradesh</option></select><select id="city" aria-label="City"><option value="telangana">All cities</option></select><select id="dynasty" aria-label="Dynasty"><option value="">All dynasties</option><option>Kakatiya</option><option>Chola</option><option>Chalukya</option><option>Vijayanagara</option><option>Modern</option></select><select id="deity" aria-label="Deity"><option value="">All deities</option><option>Shiva</option><option>Vishnu</option><option>Venkateswara</option><option>Narasimha</option><option>Rama</option><option>Hanuman</option><option>Saraswati</option><option>Jain</option><option>Jogulamba</option></select></div>
+    <span id="resultCount" class="small-muted">—</span><button id="clearSearch" class="text-button" hidden>Clear AI filter</button>
+    <select id="coverage" hidden><option value="all">All</option><option value="curated">Researched</option><option value="location">Mapped</option></select>
+   </div><div id="temples" class="temples"></div>
+   <button id="loadMap" class="secondary directory-load" hidden>Load mapped sites</button>
+  </aside>
+  <div id="map"><canvas id="atlasCanvas" aria-label="Illustrative three-dimensional heritage atlas; select temples using the directory or map"></canvas>
+   <div class="map-tools"><button id="resetMap">Reset View</button><button id="rotateMap" title="Rotate map by 45 degrees">Orbit</button><button id="focusMap">Focus site</button><button id="tiltMap" aria-pressed="false">Top View</button><div><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button></div></div>
+   <div id="preview" class="map-preview" hidden></div>
+   <div class="map-key"><span class="map-legend"><i></i> Researched site</span><span>Illustrative terrain · not for navigation</span></div><div class="map-help">Drag to pan · Scroll to zoom · Zoom for more names</div>
+  </div>
+  <section class="map-guide" id="mapGuide" hidden><div class="guide-head"><div><h3>AI Map Guide</h3><small>Sarvam 105B · source-backed answers</small></div><button class="secondary" id="guideClose" aria-label="Close chat">×</button></div><div id="mapMessages" class="chat-messages" aria-live="polite"><div class="chat-bubble assistant">Namaste! Ask about temples, compare stories, or tell me what to highlight on the map.</div></div><div class="guide-options"><select id="mapLang" aria-label="Map guide language"></select><button id="mapListen" hidden class="secondary">Listen</button></div><div class="map-voice-options"><label><input type="checkbox" id="mapAll" checked> Search all researched sites</label><label><input type="checkbox" id="mapMatch" checked> Match voice language</label><label><input type="checkbox" id="mapAutoSpeak"> Speak replies automatically</label></div><audio id="mapAudio" hidden controls></audio></section>
+  <div class="ask-dock"><div class="map-prompts"><button data-map-prompt="Show Shiva temples in Telangana">Shiva in Telangana</button><button data-map-prompt="Open Ramappa Temple">Open Ramappa</button><button data-map-prompt="Compare Ramappa and Thousand Pillar Temple">Compare Kakatiya</button><button data-map-prompt="Explain Ramappa Temple in simple terms" data-telugu="true">Explain in Telugu</button></div><div class="search-bar"><span class="spark" aria-hidden="true">✧</span><input id="smartQuery" maxlength="350" placeholder="Ask Kshetra: Show me Shiva temples in Telangana…" aria-label="Ask the map guide"><button id="smartMic" class="round" aria-label="Record question">🎙</button><button id="smartSearch">Explore</button></div><p class="statusline" id="searchStatus" role="status"></p></div>
+  <div id="mapStatus" class="sr-only"></div><span hidden id="curatedCount"></span><span hidden id="evidenceCount"></span>
+ </section>
+ <section class="profile" id="profile" aria-live="polite" hidden></section>
+ <section class="chronology" id="chronology" hidden>
+  <div class="trail-heading"><div><p class="kicker">HERITAGE TRAILS</p><h2>Discover what connects them.</h2><p>Explore shared architecture, dynasties and living traditions through source-backed AI explanations.</p></div><a href="#explore">← Back to atlas</a></div>
+  <div id="trailPicker" class="trail-picker" aria-label="Choose a heritage trail"></div>
+  <div class="trail-layout"><div><div id="trailIntro"></div><div id="trailSites" class="trail-sites"></div></div>
+  <section class="trail-guide"><div class="trail-guide-head"><div><h3>Ask Kshetra</h3><small>Sarvam 105B · multilingual heritage comparison</small></div><select id="trailLang" aria-label="Trail answer language"></select></div>
+  <div id="trailPrompts" class="question-chips"></div><div class="trail-composer"><input id="trailQuestion" maxlength="350" placeholder="How are these sites connected?" aria-label="Question about selected heritage trail"><button id="trailMic" class="secondary" aria-label="Record trail question">🎙</button><button id="trailAsk">Ask</button></div>
+  <p id="trailStatus" role="status" class="small-muted"></p><div id="trailOutput" aria-live="polite"></div>
+  <div id="trailActions" class="controls" hidden><button id="trailListen" class="secondary">◖ Listen</button><button id="trailReview" class="secondary">Check evidence · Prism</button></div>
+  <audio id="trailAudio" controls hidden></audio><p id="trailReviewOutput" class="small-muted" role="status"></p></section></div>
+  <details class="trail-timeline"><summary>Explore the documented timeline</summary><div class="timeline-tools"><label for="timelineFilter">Historical period</label><select id="timelineFilter"><option value="all">All dated events</option><option value="medieval">Before 1500</option><option value="early">1500–1899</option><option value="modern">1900 onward</option></select><span id="timelineCount" class="small-muted"></span></div><div id="timeline" class="timeline"></div></details>
+ </section>
+ <dialog id="lensDialog" class="lens-dialog lens-v10"><div class="lens-head"><div><p class="kicker">VISUAL HERITAGE GUIDE</p><h2>Kshetra Lens</h2><p>Discover the story behind a temple, statue or carving from a photograph.</p></div><button id="closeLens" class="secondary" aria-label="Close Lens">×</button></div>
+ <div class="lens-layout"><div class="lens-input">
+  <div class="lens-upload"><img id="lensPreview" alt="Selected heritage photo" hidden><div id="lensPlaceholder" class="lens-placeholder"><span aria-hidden="true">✧</span><strong>Explore a heritage photograph</strong><small>JPEG, PNG or WebP · up to 8 MB</small></div><div class="lens-upload-actions"><label class="secondary lens-file-button" for="lensFile">Upload photo</label><input id="lensFile" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp"><label class="secondary lens-file-button" for="lensCamera">Take photo</label><input id="lensCamera" class="sr-only" type="file" accept="image/*" capture="environment"><button id="lensClearPhoto" class="secondary" hidden>Remove</button></div></div>
+  <label for="lensTemple">Where was this taken?</label><select id="lensTemple"></select><p class="small-muted" id="lensScopeNote">Not sure? Automatic exploration searches the 23 curated sites and describes visual clues.</p>
+  <label for="lensLanguage">Answer language</label><select id="lensLanguage"></select>
+  <details class="lens-optional"><summary>Ask a specific question (optional)</summary><textarea id="lensQuestion" maxlength="350" rows="3" placeholder="What does this carving depict?"></textarea><div class="question-chips lens-prompts"><button class="secondary" data-lens-prompt="Describe the architectural features visible in this image.">Architecture</button><button class="secondary" data-lens-prompt="What recognizable iconographic attributes are visible in this image?">Iconography</button><button class="secondary" data-lens-prompt="What details are visible and what cannot be established from this photo?">What can we verify?</button></div></details>
+  <label class="lens-compare-option" id="lensCompareOption"><input id="lensComparePhotos" type="checkbox">Compare with reference photos when available (one extra vision request)</label><label class="consent"><input id="lensPermission" type="checkbox">I have permission to share this image with Sarvam for interpretation.</label><button id="analyseLens">Identify &amp; explain →</button><p class="small-muted">Photos are resized and metadata is removed. Do not upload private photos.</p>
+ </div><div class="lens-result"><p id="lensStatus" role="status">Upload a photo to begin. You don't need to know the temple name.</p><div id="lensOutput" aria-live="polite"></div><button id="listenLens" class="secondary" hidden>▶ Listen to explanation</button><audio id="lensAudio" controls hidden></audio>
+ <section id="lensFollowup" class="lens-followup" hidden><h3>Ask about this photo</h3><p class="small-muted">Follow-up questions reuse visual clues; the photo is not resent.</p><label for="lensContext">Historical context (optional)</label><select id="lensContext"></select><p id="lensContextNote" class="small-muted"></p><div id="lensTurns" class="chat-messages" aria-live="polite"></div><div class="trail-composer"><input id="lensFollowQuestion" maxlength="350" placeholder="What does the evidence establish?" aria-label="Lens follow-up"><button id="lensFollowAsk">Ask</button></div><p id="lensFollowStatus" class="small-muted" role="status"></p></section></div></div></dialog>
+ <dialog id="storyDialog" class="lens-dialog story-dialog"><div class="lens-head"><div><p class="kicker">STORY JOURNEY</p><h2 id="storyName">Explore the story</h2><p>Listen to a short museum-style journey through reviewed records.</p></div><button class="secondary" id="closeStory" aria-label="Close story">×</button></div><div class="story-setup"><label for="storyLang">Narration language</label><select id="storyLang"></select><button id="generateStory">Create journey</button></div><p class="small-muted" id="storyStatus" role="status">Generate a journey to begin. Audio is created only when you choose Listen.</p><div id="storyContent" hidden><div id="storySteps" class="story-steps" aria-label="Story chapters"></div><div class="story-chapter"><div class="photo-slot story-photo"><span class="mini-shrine"></span></div><div class="story-copy"><p class="kicker" id="storyProgress"></p><h3 id="storyTitle"></h3><p id="storyNarration"></p><div class="answerSources" id="storySources"></div></div></div><div class="story-controls"><button class="secondary" id="storyPrev">← Previous</button><button id="storyListen">▶ Listen to chapter</button><button class="secondary" id="storyNext">Next →</button></div><audio id="storyAudio" controls hidden></audio><p class="small-muted" id="storyNote"></p></div></dialog>
+ <footer id="pageFooter" hidden>© OpenStreetMap contributors · Source links accompany historical records · No claim of complete coverage. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map attribution</a></footer>
+</main>
+<script src="/atlas3d.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+[
+  {
+    "site_id": "ramappa", "source_id": "R6", "label": "Nartaki (dancing bracket figure)",
+    "reference_label": "Nomination dossier · figure 2.36, page 73",
+    "features": {
+      "female dancer": "\\b(?:female figure|female dancer|woman|dancing woman|dancer|nartaki|madanika|apsara)\\b",
+      "both arms overhead": "\\b(?:both (?:arms|hands)|(?:her )?arms|(?:her )?hands) (?:are |were )?(?:raised|lifted|held|extended|positioned|reach(?:ing)?|up) (?:above|over|toward|towards) (?:her |the )?(?:head|sky)|\\b(?:both (?:arms|hands)|arms|hands) (?:are )?(?:raised |lifted |held )?overhead",
+      "bent or raised leg": "\\b(?:one|right|left|a) (?:leg|knee) (?:is |was )?(?:bent|raised|lifted|flexed)|\\b(?:bent|raised|lifted) (?:right |left )?(?:leg|knee)\\b|\\btribhanga\\b",
+      "two small attendants at base": "\\b(?:two|pair of) (?:[\\w-]+ ){0,4}(?:figures|musicians|drummers|attendants)(?:[^.!?]{0,75})(?:feet|foot|base|bottom|below|lower)|\\b(?:feet|base|bottom|below)(?:[^.!?]{0,75})(?:two|pair of) (?:[\\w-]+ ){0,4}(?:figures|musicians|drummers|attendants)",
+      "dark or polished stone": "\\b(?:dark|black|polished|dolerite|basalt)(?:[\\w -]{0,25})?(?:stone|sculpture|carving|relief|panel)|\\bdolerite\\b",
+      "vertical architectural carving": "\\b(?:bracket|pillar|vertical (?:slab|panel)|high relief)\\b"
+    },
+    "required": ["female dancer", "both arms overhead", "bent or raised leg", "two small attendants at base"],
+    "minimum": 5,
+    "exclude": "\\b(?:holding|holds|grasping|grasps) (?:a |the )?(?:snake|serpent)\\b"
+  },
+  {
+    "site_id": "ramappa", "source_id": "R7", "label": "Nartaki with accompanying drummers",
+    "reference_label": "Nomination dossier · figure 2.35, page 71",
+    "features": {
+      "female dancer": "\\b(?:female figure|female dancer|woman|dancer|nartaki|madanika)\\b",
+      "one arm overhead": "\\b(?:one|right|left) (?:arm|hand) (?:is )?(?:raised|lifted|held) (?:above|over) (?:her |the )?head",
+      "other hand near chest": "\\b(?:other|left|right) (?:arm|hand)(?:[^.!?]{0,50})(?:chest|breast)",
+      "crossed raised leg": "\\b(?:leg|knee)(?:[^.!?]{0,40})(?:crossed|across|over)(?:[^.!?]{0,25})(?:leg|thigh)|\\bcrossed (?:leg|legs)\\b",
+      "pair of drummers": "\\b(?:two|pair of) (?:[\\w-]+ ){0,4}(?:drummers|musicians)\\b"
+    },
+    "required": ["female dancer", "one arm overhead", "other hand near chest", "pair of drummers"], "minimum": 5
+  },
+  {
+    "site_id": "gavi", "source_id": "G2", "label": "Monolithic solar and lunar discs",
+    "reference_label": "Karnataka Tourism guide · pages 88–89",
+    "features": {
+      "sun disc": "\\b(?:sun|solar) (?:stone )?(?:disc|disk)\\b",
+      "moon disc": "\\b(?:moon|lunar) (?:stone )?(?:disc|disk)\\b",
+      "stone umbrella": "\\b(?:stone|carved|monolithic) umbrella\\b"
+    },
+    "required": ["sun disc", "moon disc", "stone umbrella"], "minimum": 3
+  },
+  {
+    "site_id": "warangal-fort", "source_id": "WF2", "label": "Kakatiya monumental gateways",
+    "reference_label": "Warangal District heritage profile",
+    "features": {
+      "four gateways": "\\b(?:four|4) (?:[\\w-]+ ){0,4}(?:gateways|arches|toranas)\\b",
+      "carved stone": "\\b(?:carved|ornate|decorated) (?:[\\w-]+ ){0,2}stone\\b",
+      "fort or ruins": "\\b(?:fort|ruins|ruined precinct)\\b"
+    },
+    "required": ["four gateways", "carved stone", "fort or ruins"], "minimum": 3
+  }
+]
