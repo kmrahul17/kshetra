@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/kshetra-emblem.svg">
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 </head>
 <body>
 <header>
@@ -19,8 +19,8 @@
 </header>
 <main>
  <section id="explore" class="atlas diorama">
-  <div class="scene-title"><p class="kicker">— INTERACTIVE 3D DIORAMA <button id="atlasPowered" class="atlas-powered">· Powered by Sarvam AI <span aria-hidden="true">↗</span></button></p><h1>Sacred Geography</h1><p id="mapMode">Telangana atlas</p></div>
-  <aside class="results">
+  <div class="scene-title"><p class="kicker">— INTERACTIVE 3D DIORAMA <button id="atlasPowered" class="atlas-powered">· Powered by Sarvam AI <span aria-hidden="true">↗</span></button></p><h1>Sacred Geography</h1><p id="mapMode">Telangana atlas</p><button id="mobileBrowse" class="secondary mobile-browse" hidden>Browse sites ↓</button></div>
+  <aside class="results" id="siteDirectory" aria-label="Temple directory">
    <div class="results-heading"><div><p class="kicker">DIRECTORY</p><h2>Temples &amp; Sites</h2></div><button id="collapseDirectory" class="secondary" aria-label="Collapse directory" aria-expanded="true">‹</button></div>
    <div class="directory-filters"><input id="filter" placeholder="Filter by name or place…" autocomplete="off" aria-label="Filter temples">
     <div class="filter-grid"><select id="state" aria-label="State"><option value="telangana">Telangana</option><option value="all">All states</option><option value="karnataka">Karnataka</option><option value="tamil-nadu">Tamil Nadu</option><option value="andhra-pradesh">Andhra Pradesh</option></select><select id="city" aria-label="City"><option value="telangana">All cities</option></select><select id="dynasty" aria-label="Dynasty"><option value="">All dynasties</option><option>Kakatiya</option><option>Chola</option><option>Chalukya</option><option>Vijayanagara</option><option>Modern</option></select><select id="deity" aria-label="Deity"><option value="">All deities</option><option>Shiva</option><option>Vishnu</option><option>Venkateswara</option><option>Narasimha</option><option>Rama</option><option>Hanuman</option><option>Saraswati</option><option>Jain</option><option>Jogulamba</option></select></div>
@@ -32,10 +32,10 @@
   <div id="map"><canvas id="atlasCanvas" aria-label="Illustrative three-dimensional heritage atlas; select temples using the directory or map"></canvas>
    <div class="map-tools"><button id="resetMap">Reset View</button><button id="rotateMap" title="Rotate map by 45 degrees">Orbit</button><button id="focusMap">Focus site</button><button id="tiltMap" aria-pressed="false">Top View</button><div><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button></div></div>
    <div id="preview" class="map-preview" hidden></div>
-   <div class="map-key"><span class="map-legend"><i></i> Researched site</span><span>Illustrative terrain · not for navigation</span></div><div class="map-help">Drag to pan · Scroll to zoom · Zoom for more names</div>
+   <div class="map-key"><span class="map-legend"><i></i> Researched site</span><span>Illustrative terrain · not for navigation</span></div><div class="map-help"><span class="desktop-map-help">Drag to pan · Scroll to zoom · Zoom for more names</span><span class="mobile-map-help">Swipe sideways · Use + / − to zoom</span></div>
   </div>
   <section class="map-guide" id="mapGuide" hidden><div class="guide-head"><div><h3>AI Map Guide</h3><small>Sarvam 105B · source-backed answers</small></div><button class="secondary" id="guideClose" aria-label="Close chat">×</button></div><div id="mapMessages" class="chat-messages" aria-live="polite"><div class="chat-bubble assistant">Namaste! Ask about temples, compare stories, or tell me what to highlight on the map.</div></div><div class="guide-options"><select id="mapLang" aria-label="Map guide language"></select><button id="mapListen" hidden class="secondary">Listen</button></div><div class="map-voice-options"><label><input type="checkbox" id="mapAll" checked> Search all researched sites</label><label><input type="checkbox" id="mapMatch" checked> Match voice language</label><label><input type="checkbox" id="mapAutoSpeak"> Speak replies automatically</label></div><audio id="mapAudio" hidden controls></audio></section>
-  <div class="ask-dock"><div class="map-prompts"><button data-map-prompt="Show Shiva temples in Telangana">Shiva in Telangana</button><button data-map-prompt="Open Ramappa Temple">Open Ramappa</button><button data-map-prompt="Compare Ramappa and Thousand Pillar Temple">Compare Kakatiya</button><button data-map-prompt="Explain Ramappa Temple in simple terms" data-telugu="true">Explain in Telugu</button></div><div class="search-bar"><span class="spark" aria-hidden="true">✧</span><input id="smartQuery" maxlength="350" placeholder="Ask Kshetra: Show me Shiva temples in Telangana…" aria-label="Ask the map guide"><button id="smartMic" class="round" aria-label="Record question">🎙</button><button id="smartSearch">Explore</button></div><p class="statusline" id="searchStatus" role="status"></p></div>
+  <div class="ask-dock" id="askDock"><div class="map-prompts"><button data-map-prompt="Show Shiva temples in Telangana">Shiva in Telangana</button><button data-map-prompt="Open Ramappa Temple">Open Ramappa</button><button data-map-prompt="Compare Ramappa and Thousand Pillar Temple">Compare Kakatiya</button><button data-map-prompt="Explain Ramappa Temple in simple terms" data-telugu="true">Explain in Telugu</button></div><div class="search-bar"><span class="spark" aria-hidden="true">✧</span><input id="smartQuery" maxlength="350" placeholder="Ask Kshetra: Show me Shiva temples in Telangana…" aria-label="Ask the map guide"><button id="smartMic" class="round" aria-label="Record question">🎙</button><button id="smartSearch">Explore</button></div><p class="statusline" id="searchStatus" role="status"></p></div>
   <div id="mapStatus" class="sr-only"></div><span hidden id="curatedCount"></span><span hidden id="evidenceCount"></span>
  </section>
  <section class="profile" id="profile" aria-live="polite" hidden></section>
@@ -78,7 +78,7 @@
  <aside id="discoveryHint" class="discovery-hint" aria-live="polite" hidden><span aria-hidden="true" class="hint-symbol">✧</span><div><strong id="hintTitle"></strong><p id="hintText"></p><button id="hintAction" class="hint-action"></button></div><button id="hintClose" class="hint-close" aria-label="Dismiss hint">×</button></aside>
  <footer id="pageFooter" hidden>© OpenStreetMap contributors · Source links accompany historical records · No claim of complete coverage. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map attribution</a></footer>
 </main>
-<script src="/atlas3d.js"></script>
-<script src="/app.js?v=15"></script>
+<script src="/atlas3d.js?v=16"></script>
+<script src="/app.js?v=16"></script>
 </body>
 </html>

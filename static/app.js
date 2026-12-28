@@ -77,9 +77,16 @@ function recordCard(p){
  const cls=p.type==='Sacred tradition'?'sacred':p.type==='Scriptural reference'?'scripture':p.type==='Festival tradition'?'festival':'';
  return '<article class="record"><span class="label '+cls+'">'+esc(p.type)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.id+' · '+p.source)+' ↗</a></article>';
 }
+// Phone layouts keep cards in document flow, rather than obscuring the atlas.
+const mobileLayout=()=>matchMedia('(max-width: 850px)').matches;
+function revealOnMobile(el,block='nearest'){
+ if(!mobileLayout()||!el||el.hidden||activeView!=='atlas')return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ el.scrollIntoView({block,behavior:reduced?'instant':'smooth'});
+}
 function select(t,pan){
  if(!t)return;$('previewAudio')?.pause();current=t;templeHistory=[];section='all';step=0;$('profile').hidden=true;document.querySelectorAll('.temple').forEach(b=>{const on=b.dataset.id===t.id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});map?.setItems(visible(),current);renderPreview(t);
- if(pan&&map){map.focus(t);if(t.kind!=="location")offerTempleHint(t);}
+ if(pan&&map){map.focus(t);if(t.kind!=="location"&&!mobileLayout())offerTempleHint(t);requestAnimationFrame(()=>{if(current?.id===t.id)revealOnMobile($('preview'))});}
 }
 function activateView(view){
  if(view!=='atlas'){hideHint();$('previewAudio')?.pause();$('mapAudio')?.pause();}if(view!=='temple')$('audio')?.pause();activeView=view;$('explore').hidden=view!=='atlas';$('profile').hidden=view!=='temple'&&view!=='compare';$('chronology').hidden=view!=='connections';if(view!=='connections')$('trailAudio')?.pause();$('pageFooter').hidden=view==='atlas';
@@ -155,7 +162,7 @@ function ask(){
  const bubble=messages.lastElementChild,tools=document.createElement('div');appendCitationStatus(bubble,result.citation_integrity);tools.className='answer-tools';
  const trace=document.createElement('small');trace.textContent=[...(spoken?['Saaras v4']:[]),...(result.providers||[result.provider])].join(' → ');tools.append(trace);
  const play=document.createElement('button');play.className='secondary';play.textContent='▶ Listen';play.onclick=()=>action(play,out,async()=>{const spokenText=stripCitations(result.answer).slice(0,1700);const r=await post('/api/speak',{text:spokenText,language:lang});if(!messages.isConnected)return;const audio=$('audio');audio.src='data:audio/wav;base64,'+r.audio;audio.hidden=false;try{await audio.play()}catch{}out.textContent='Bulbul audio ready';});tools.append(play);
- const check=document.createElement('button');check.className='secondary';check.textContent='Check with Prism';const assessment=document.createElement('p');assessment.className='assessment';check.onclick=()=>action(check,assessment,async()=>{const r=await post('/api/evidence/check',{temple_id:selected,answer:(result.original_answer||result.answer).slice(0,2000)});renderPrismAssessment(assessment,r);});tools.append(check,assessment);bubble.append(tools);messages.scrollTop=messages.scrollHeight;
+ const check=document.createElement('button');check.className='secondary';check.textContent='Check with Prism';const assessment=document.createElement('p');assessment.className='assessment';check.onclick=()=>action(check,assessment,async()=>{const r=await post('/api/evidence/check',{temple_id:selected,answer:(result.original_answer||result.answer).slice(0,2000)});renderPrismAssessment(assessment,r);messages.scrollTop=messages.scrollHeight;});tools.append(check,assessment);bubble.append(tools);messages.scrollTop=messages.scrollHeight;
  });
 }
 function listen(){
@@ -238,12 +245,15 @@ function renderTimeline(){
   $('rotateMap').onclick=()=>map.rotate();$('focusMap').onclick=()=>{if(current)map.centerOn(current);else map.overview()};$('resetMap').onclick=()=>{map.overview();$('tiltMap').setAttribute('aria-pressed','false');$('tiltMap').textContent='Top View';$('previewAudio')?.pause();$('preview').hidden=true};$('zoomIn').onclick=()=>map.adjustZoom(1.2);$('zoomOut').onclick=()=>map.adjustZoom(.83);
   $('state').onchange=()=>{stateCities();changeCity()};$('city').onchange=changeCity;$('dynasty').onchange=renderList;$('deity').onchange=renderList;$('coverage').onchange=renderList;$('filter').oninput=renderList;$('loadMap').onclick=loadMap;
   $('mapLang').innerHTML=LANGS.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('');$('mapLang').onchange=()=>preferredLang=$('mapLang').value;
-  $('navGuide').onclick=()=>{location.hash='explore';route();$('mapGuide').hidden=false;$('smartQuery').focus();requestAnimationFrame(()=>map?.draw())};$('guideClose').onclick=()=>{$('mapGuide').hidden=true;$('mapAudio').pause();requestAnimationFrame(()=>map?.draw())};$('mapListen').onclick=()=>action($('mapListen'),$('searchStatus'),playMapReply);
+  $('navGuide').onclick=()=>{location.hash='explore';route();$('mapGuide').hidden=false;if(mobileLayout())revealOnMobile($('askDock')||$('smartQuery'));else $('smartQuery').focus();requestAnimationFrame(()=>map?.draw())};$('guideClose').onclick=()=>{$('mapGuide').hidden=true;$('mapAudio').pause();requestAnimationFrame(()=>map?.draw())};$('mapListen').onclick=()=>action($('mapListen'),$('searchStatus'),playMapReply);
   $('smartSearch').onclick=smartSearch;$('smartQuery').onkeydown=e=>{if(e.key==='Enter')smartSearch()};$('smartQuery').oninput=()=>mapVoice=false;
   $('smartMic').onclick=()=>{$('mapGuide').hidden=false;startRecording($('smartMic'),$('smartQuery'),$('searchStatus'),r=>{mapVoice=true;if($('mapMatch').checked&&LANGS.some(([id])=>id===r.language_code)){setLanguage(r.language_code);}})};
   $('clearSearch').onclick=()=>{smartIds=null;$('smartQuery').value='';$('coverage').value='all';$('clearSearch').hidden=true;$('searchStatus').textContent='AI search cleared.';renderList();fitCity()};
   $('timelineFilter').onchange=renderTimeline;setupLens();setupTrails();setupStory();setupLanguage();setupDemo();
   changeCity();renderTimeline();window.addEventListener('hashchange',route);route();if(activeView==='atlas'&&selectedCurated().length)select(selectedCurated().find(t=>t.id==='ramappa')||selectedCurated()[0],false);
+  const syncMobile=()=>{$('mobileBrowse').hidden=!mobileLayout()};
+  syncMobile();const mobileMedia=matchMedia('(max-width: 850px)');mobileMedia.addEventListener?.('change',syncMobile);
+  $('mobileBrowse').onclick=()=>{if($('explore').classList.contains('directory-collapsed'))$('collapseDirectory').click();revealOnMobile($('siteDirectory'),'start');};
   $('collapseDirectory').onclick=()=>{const pane=$('explore');const collapsed=pane.classList.toggle('directory-collapsed');$('collapseDirectory').setAttribute('aria-expanded',String(!collapsed));$('collapseDirectory').textContent=collapsed?'›':'‹';requestAnimationFrame(()=>map?.draw());};
   document.querySelectorAll('[data-map-prompt]').forEach(b=>b.onclick=()=>{if(b.dataset.telugu)setLanguage('te-IN');$('smartQuery').value=b.dataset.mapPrompt;smartSearch()});
  }catch(e){$('status').textContent=e.message}
@@ -320,7 +330,7 @@ function setupLens(){
   if(lensFile.size>8000000){out.textContent='Choose a photo under 8 MB.';return}
   resetLensResult();const request=lensEpoch,templeId=$('lensTemple').value;
   const f=new FormData();f.append('file',lensFile);f.append('temple_id',templeId);f.append('language',$('lensLanguage').value);f.append('question',$('lensQuestion').value.trim()||'What does this photo show? Explain recognizable heritage details and possible identity clues.');f.append('permission','true');f.append('compare_photos',String(templeId==='auto'&&$('lensComparePhotos').checked));
-  await action($('analyseLens'),out,async()=>{out.textContent=templeId==='auto'?'Reading the photo and comparing clues with the heritage catalog…':'Reading the photo and retrieving reviewed historical context…';const r=await api('/api/lens',{method:'POST',body:f});if(request!==lensEpoch||!$('lensDialog').open)return;lensResult={...r,templeId};out.textContent=r.providers.join(' → ');renderLensResult(r);});
+  await action($('analyseLens'),out,async()=>{out.textContent=templeId==='auto'?'Reading the photo and comparing clues with the heritage catalog…':'Reading the photo and retrieving reviewed historical context…';const r=await api('/api/lens',{method:'POST',body:f});if(request!==lensEpoch||!$('lensDialog').open)return;lensResult={...r,templeId};out.textContent=r.providers.join(' → ');renderLensResult(r);if(mobileLayout())$('lensStatus').scrollIntoView({block:'start',behavior:'instant'});});
  };
  $('listenLens').onclick=()=>{const r=lensResult;if(!r)return;const details=r.mode==='auto'?(r.matches.length?' '+r.matches.filter(m=>!m.translation_unavailable).map(m=>m.name+': '+m.reason).join(' '):''):' '+r.context;action($('listenLens'),$('lensStatus'),async()=>{const x=await post('/api/speak',{text:stripCitations(r.observation+details).slice(0,1700),language:r.language});if(r!==lensResult||!$('lensDialog').open)return;$('lensAudio').src='data:audio/wav;base64,'+x.audio;$('lensAudio').hidden=false;$('lensStatus').textContent='Bulbul narration ready';try{await $('lensAudio').play()}catch{}})};
  const follow=()=>{const base=lensResult,question=$('lensFollowQuestion').value.trim();if(!base||!question||$('lensFollowAsk').disabled)return;const request=lensEpoch,lang=$('lensLanguage').value;addBubble($('lensTurns'),'user',question);$('lensFollowQuestion').value='';action($('lensFollowAsk'),$('lensFollowStatus'),async()=>{const r=await post('/api/lens/followup',{temple_id:base.templeId,observation:base.original_observation,question,language:lang});if(request!==lensEpoch||!$('lensDialog').open)return;addBubble($('lensTurns'),'assistant',r.answer,r.sources);if(base.templeId!=='auto')appendCitationStatus($('lensTurns').lastElementChild,r.citation_integrity);$('lensFollowStatus').textContent=r.providers.join(' → ')+' · Photo not resent.'})};
@@ -427,8 +437,8 @@ function runDemoAction(step){
  const t=data.find(t=>t.id==="ramappa");
  if(step==="lens"){openLens();loadLensSample("nandi");return}
  if(step==="map"){$("navGuide").click();setLanguage("en-IN");$("smartQuery").value="Show Shiva temples in Telangana";$("searchStatus").textContent="Press Explore, or record your own question.";return}
- if(step==="telugu"&&t){goToTemple(t);setLanguage("te-IN");$("question").value="రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?";$("question").focus();return}
- if(step==="prism"&&t){goToTemple(t);setLanguage("en-IN");$("question").value="What makes Ramappa Temple architecturally unique?";$("answer").textContent="Press Ask, then select Check with Prism below the answer to assess its historical support."; $("question").focus();return}
+ if(step==="telugu"&&t){goToTemple(t);setLanguage("te-IN");$("question").value="రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?";if(!mobileLayout())$("question").focus();return}
+ if(step==="prism"&&t){goToTemple(t);setLanguage("en-IN");$("question").value="What makes Ramappa Temple architecturally unique?";$("answer").textContent="Press Ask, then select Check with Prism below the answer to assess its historical support."; if(!mobileLayout())$("question").focus();return}
  if(step==="story"&&t){goToTemple(t);openStory(t);return}
  if(step==="trail"){location.hash="connections";route();const trail=trails.find(t=>t.id==="kakatiya");if(trail){chooseTrail(trail.id);$("trailQuestion").value="What connects these sites?"}return}
 }

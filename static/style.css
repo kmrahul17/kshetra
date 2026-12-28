@@ -49,7 +49,7 @@ body{background:#f6f3ea}
 header{height:75px;padding:11px clamp(20px,3vw,54px);background:#f5f1e6;border-color:#dcd3c0}
 .brand{font-size:27px;gap:14px}.brand-mark{display:flex;width:29px;height:30px;flex-direction:column;align-items:center;justify-content:end;gap:2px}.brand-mark i{display:block;background:#f9f3df;border:2px solid #694334;height:6px;width:26px}.brand-mark i:nth-child(1){width:9px;height:9px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#963e2d;border:0}.brand-mark i:nth-child(2){width:15px}.brand-mark i:nth-child(3){width:21px}.brand small{font-size:10px;letter-spacing:1.5px}
 nav{gap:14px}nav a,.nav-lens{font-size:14px;padding:12px 14px}.nav-active{border-radius:0 0 5px 5px}
-.diorama{height:calc(100dvh - 75px);background:#e8e1d0;min-height:620px}.scene-title{top:29px;left:29px}.scene-title h1{font-size:40px;line-height:1.02}.scene-title>p:last-child{display:none}
+.diorama{height:calc(100dvh - 75px);background:#e8e1d0;min-height:620px}.scene-title{top:29px;left:29px}.scene-title h1{font-size:40px;line-height:1.02}.scene-title #mapMode{display:none}
 .diorama .results{top:102px;bottom:118px;left:18px;width:clamp(288px,22vw,392px);border:1px solid #e0daca;background:#f8f6edeF;border-radius:19px;box-shadow:0 15px 34px #5f51331b;backdrop-filter:blur(12px)}
 .diorama .results-heading{padding:16px 19px;display:flex;justify-content:space-between}.diorama .results-heading .kicker{font-size:10px}.diorama .results-heading h2{font-size:24px}.results-heading #collapseDirectory{font-size:19px;padding:2px 8px;border:0;background:transparent}
 .directory-filters{padding:14px;gap:9px;border-color:#ded6c5}.directory-filters input,.directory-filters select{border-color:#dcd4c3;background:#f2efe5;font-size:12px;padding:9px 10px;border-radius:8px}.directory-filters .small-muted{font-size:12px}
@@ -187,3 +187,147 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em}
 .global-language select:focus-visible{outline:2px solid #9b4932}
 @media(max-width:1180px){.header-actions .status{display:none}}
 @media(max-width:850px){.global-language select{width:93px;font-size:10px}.global-language{padding:0 4px;gap:2px}.global-language>span{font-size:10px}}
+
+/* V16: phone-first flow. The desktop atlas and its floating cards stay unchanged. */
+.mobile-map-help{display:none}
+.mobile-browse{display:none}
+@media(max-width:850px){
+ html{scroll-padding-top:116px}
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:8px 12px}
+ .brand{min-width:0;gap:6px;font-size:25px;line-height:1}
+ .brand>span{min-width:0}
+ .brand small{font-size:7px;letter-spacing:.6px;white-space:normal;line-height:1.35}
+ .header-actions{grid-column:2;grid-row:1;gap:5px;flex-wrap:wrap}
+ .global-language{min-height:42px;padding:0 4px}
+ .global-language select{width:83px;font-size:16px;padding:6px 2px}
+ .global-language>span{font-size:10px}
+ .demo-nav{min-height:44px;font-size:11px;padding:6px 8px}
+ .header-actions #accessPanel:not([hidden]){flex-basis:100%;max-width:none}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%}
+ nav a,.nav-lens{display:flex;justify-content:center;align-items:center;white-space:normal;text-align:center;font-size:11px;line-height:1.18;min-height:44px;padding:5px 3px}
+ .diorama{height:auto;min-height:0;display:flex;align-items:stretch;gap:10px;padding:10px 12px 24px;overflow:visible;position:relative}
+ .scene-title{position:relative;inset:auto;order:0;pointer-events:auto;padding:5px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px}
+ .scene-title .kicker{grid-column:1/-1;margin:0;font-size:9px;letter-spacing:.8px}
+ .scene-title h1{font-size:32px;line-height:1.05}
+ .scene-title #mapMode{display:block;grid-column:1/-1;font-size:11px;color:var(--muted);margin:3px 0}
+ .mobile-browse:not([hidden]){pointer-events:auto;display:block;grid-column:2;grid-row:2;min-height:44px;padding:7px 9px;font-size:11px}
+ /* Flatten this non-semantic wrapper so its preview can flow below the canvas. */
+ .diorama #map{display:contents}
+ #atlasCanvas{order:2;display:block;width:100%;height:clamp(270px,54vw,390px);flex:none;border:1px solid #d3c5a9;border-radius:15px;touch-action:pan-y pinch-zoom}
+ .map-tools{position:static;inset:auto;order:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%;max-width:none}
+ .map-tools button{white-space:normal;min-width:0;min-height:44px;padding:5px 2px;font-size:11px;line-height:1.15;border-radius:8px}
+ .map-tools>div{display:contents}
+ .map-key{position:static;inset:auto;order:3;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;text-align:left;font-size:10px;pointer-events:none}
+ .map-help{position:static;inset:auto;order:3;display:block;font-size:10px;line-height:1.3;margin-top:-5px}
+ .desktop-map-help{display:none}
+ .mobile-map-help{display:inline}
+ .ask-dock{order:4;position:static;inset:auto;transform:none;width:100%;margin:0}
+ .ask-dock .map-prompts{flex-wrap:nowrap;justify-content:start;overflow-x:auto;scrollbar-width:thin;margin:0 0 8px;padding:2px 0}
+ .ask-dock .map-prompts button{flex:0 0 auto;padding:7px 12px;min-height:44px;font-size:12px}
+ .ask-dock .search-bar{border-radius:13px;gap:5px;padding:6px}
+ .ask-dock .search-bar .spark{display:none}
+ .ask-dock .search-bar input{font-size:16px;min-width:0;padding:8px}
+ .ask-dock .round,.ask-dock #smartSearch{min-height:44px;min-width:44px;padding:7px 10px}
+ .map-guide{order:5;position:relative;inset:auto;width:100%;margin:0;min-width:0;max-width:none}
+ .map-guide .chat-messages{max-height:clamp(180px,42dvh,430px)}
+ .diorama .map-preview{order:6;position:relative;inset:auto;width:100%;max-width:none;max-height:none;border-radius:15px;margin:0;overflow:hidden;padding:0;box-shadow:0 4px 16px #55412518;scroll-margin-top:12px}
+ .preview-image{height:clamp(150px,40vw,230px)}
+ .preview-heading h3{font-size:clamp(22px,5vw,29px)!important}
+ .preview-image .photo-credit{max-width:calc(100% - 70px)}
+ .diorama .preview-close{min-width:44px;min-height:44px;top:8px;right:8px}
+ .preview-body{padding:12px}
+ .preview-body>p{font-size:13px;line-height:1.5}
+ .preview-actions{margin-top:10px;gap:7px}
+ .preview-actions button{min-height:44px;padding:8px 9px;font-size:12px}
+ .preview-actions #previewLens{min-width:44px;padding:8px 12px}
+ .diorama .results,.diorama.directory-collapsed .results{order:7;position:relative;inset:auto;width:100%;height:auto;max-height:none;margin:4px 0 0;box-shadow:none;scroll-margin-top:12px}
+ .diorama .results-heading{padding:10px 12px}
+ .results-heading #collapseDirectory{min-width:44px;min-height:44px}
+ .directory-filters{padding:10px;gap:6px}
+ .filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .directory-filters input,.directory-filters select{font-size:16px;min-height:44px;padding:8px}
+ .diorama .temples{display:grid;grid-template-columns:1fr;gap:7px;max-height:340px;overflow:auto;padding:8px 10px;scrollbar-width:thin}
+ .diorama .temple,.diorama .temple+.temple{width:100%;min-width:0;min-height:75px;margin:0;padding:10px}
+ .diorama .temple strong{font-size:18px}
+ .directory-load{min-height:44px}
+ .profile{width:calc(100% - 24px);margin:10px auto;padding-bottom:18px}
+ .breadcrumb{flex-wrap:wrap;gap:5px}
+ .temple-overview{grid-template-columns:minmax(0,1fr);display:grid}
+ .overview-image{height:clamp(150px,40vw,230px);min-height:0}
+ .overview-content{padding:12px;min-width:0}
+ .overview-content h1{font-size:28px;overflow-wrap:anywhere}
+ .overview-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-actions #profileLens{grid-column:1/-1}
+ .overview-actions button,.source-drawer summary{min-height:44px}
+ .source-drawer .records{max-height:none}
+ .profile .temple-guide{height:auto;min-height:0;min-width:0;scroll-margin-top:12px}
+ .temple-guide-head{gap:8px;padding:10px}
+ .temple-guide-head .guide-icon{flex:0 0 37px;width:37px;height:37px}
+ .temple-guide-head h2{font-size:25px}
+ .temple-guide-head #clearChat{min-height:44px;padding:7px 9px}
+ .guide-settings{padding:9px;gap:6px}
+ .guide-settings>div{min-width:0;max-width:none}
+ .guide-settings select,.guide-options select{min-height:44px;font-size:16px}
+ .temple-guide .chat-messages{max-height:clamp(280px,51dvh,520px);min-height:260px;padding:10px;overscroll-behavior-y:auto}
+ .temple-guide .chat-bubble.assistant{max-width:100%;padding:10px}
+ .temple-guide .chat-bubble.user{max-width:90%}
+ .chat-welcome{min-height:0;padding:6px 0}
+ .chat-welcome>.guide-icon{width:40px;height:40px;margin-bottom:8px}
+ .chat-welcome .question-chips{gap:6px;margin-top:4px}
+ .chat-welcome .question-chips button{white-space:normal;min-height:44px;padding:8px 6px;font-size:12px}
+ .guide-composer-wrap{padding:8px}
+ .guide-composer-wrap .followup-chips{flex-wrap:nowrap;overflow:auto;padding:2px 0}
+ .guide-composer-wrap .followup-chips button{min-height:44px;flex:0 0 auto;font-size:12px}
+ .temple-composer,.trail-composer{gap:4px}
+ .temple-composer input,.trail-composer input{min-width:0;font-size:16px;padding:8px}
+ .temple-composer button,.trail-composer button,.answer-tools button,.guide-options button,.trail-guide .controls button{min-width:44px;min-height:44px}
+ .chat-refs a{font-size:12px;min-height:32px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+ .trail-guide-head{gap:6px}
+ .trail-guide-head select{width:112px;font-size:16px;min-height:44px}
+ .trail-layout,.trail-guide,.trail-sites,.trail-site-copy{min-width:0}
+ .trail-choice,.trail-guide .question-chips button{white-space:normal}
+ .trail-choice strong,.trail-site h4{overflow-wrap:anywhere}
+ .trail-guide .question-chips button{min-height:44px}
+ .trail-sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lens-dialog{width:calc(100% - 12px);max-width:none;max-height:calc(100dvh - 16px);padding:12px;margin:auto;overscroll-behavior:contain}
+ .lens-head{position:relative;gap:8px;align-items:flex-start}
+ .lens-head>div{min-width:0}
+ .lens-head>button{flex:0 0 44px;min-width:44px;min-height:44px;padding:8px}
+ .lens-v10 .lens-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .lens-v10 .lens-upload img{max-height:220px}
+ .lens-input select,.lens-input textarea,.lens-followup select,.story-setup select{font-size:16px;min-height:44px}
+ .lens-file-button,.lens-upload-actions button,.lens-sample-buttons button,.lens-prompts button,.lens-submit button,.lens-match-actions button,.story-controls button,.story-setup button,.story-steps button{min-height:44px;white-space:normal}
+ .lens-upload-actions{gap:6px;padding:8px}
+ .lens-upload-actions label{flex:1;text-align:center;display:grid;place-items:center}
+ .lens-submit{position:static;padding-bottom:5px}
+ .lens-submit label{font-size:13px}
+ .lens-submit input[type=checkbox]{min-width:18px;min-height:18px}
+ .lens-result{padding:10px;overflow-wrap:anywhere}
+ .lens-match-title{flex-wrap:wrap;align-items:start}
+ .lens-reference-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+ .lens-reference-item a{overflow-wrap:anywhere}
+ .story-chapter{grid-template-columns:minmax(0,1fr)}
+ .story-photo{min-height:135px;height:165px}
+ .story-copy{padding:12px;overflow-wrap:anywhere}
+ .story-controls{display:grid;grid-template-columns:1fr 1fr}
+ .story-controls #storyListen{grid-column:1/-1;grid-row:1}
+ .demo-dialog .demo-capabilities summary{white-space:normal}
+ .demo-dialog .demo-capabilities li{gap:6px}
+ .demo-service-state{white-space:normal;text-align:right}
+ .discovery-hint{bottom:max(10px,env(safe-area-inset-bottom));left:10px;width:min(310px,calc(100% - 20px))}
+ .hint-action,.hint-close{min-height:32px}
+}
+@media(max-width:380px){
+ header{grid-template-columns:minmax(0,1fr) auto;padding:6px 8px;gap:4px}
+ .brand-emblem{width:26px;height:26px}
+ .brand{font-size:23px}
+ .brand small{font-size:6.5px;letter-spacing:.3px}
+ .global-language>span{display:none}
+ .global-language select{width:76px;font-size:16px}
+ .demo-nav{font-size:10px;padding:5px 6px}
+ .scene-title h1{font-size:29px}
+ .map-tools button{font-size:10px}
+ .lens-match-card{grid-template-columns:1fr}
+ .lens-match-photo{height:125px;min-height:0}
+ .trail-sites{grid-template-columns:1fr}
+}

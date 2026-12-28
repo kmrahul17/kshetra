@@ -6,7 +6,7 @@ const elements=new Map(),memory=new Map();
 function $(id){if(!elements.has(id))elements.set(id,{hidden:true,open:false,value:'',textContent:'',checked:false,innerHTML:'',append(){},focus(){this.focused=true},click(){this.clicked=true},close(){this.open=false},showModal(){this.open=true}});return elements.get(id)}
 const ctx=vm.createContext({
  $,console,localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},document:{querySelector:()=>null,querySelectorAll:()=>[],createElement:()=>({})},
- setTimeout:()=>1,clearTimeout:()=>{},esc:String,activeView:'atlas',data:[{id:'ramappa'}],trails:[{id:'kakatiya'}],location:{},preferredLang:'en-IN',setLanguage:lang=>{for(const id of ['lang','mapLang','globalLang','trailLang','lensLanguage','storyLang'])$(id).value=lang},
+ setTimeout:()=>1,clearTimeout:()=>{},esc:String,activeView:'atlas',data:[{id:'ramappa'}],trails:[{id:'kakatiya'}],location:{},preferredLang:'en-IN',mobileLayout:()=>false,setLanguage:lang=>{for(const id of ['lang','mapLang','globalLang','trailLang','lensLanguage','storyLang'])$(id).value=lang},
  lensFile:null,lensUrl:null,galleryPromise:Promise.resolve({'Nandi Bull Lepakshi.jpg':{local:'/photos/test.jpg',source:'https://commons.wikimedia.org/wiki/File:Nandi_Bull_Lepakshi.jpg',artist:'Example',license:'CC BY 4.0'}}),
  resetLensResult:()=>{},updateLensScope:()=>{},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},File:class{constructor(parts,name,opts){this.name=name;this.type=opts.type;}},
  fetch:async url=>{assert.equal(url,'/photos/test.jpg');return {ok:true,blob:async()=>({})}},

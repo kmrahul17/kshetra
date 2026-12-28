@@ -186,3 +186,9 @@ python check_languages.py --live
 ```
 
 The final command checks all 11 temple Q&A languages; `--audio` adds speech and `--full` adds more routes (maximum three languages per full run). The script uses the running app's existing budget and stops on 429. It does not retry. Start with Telugu to conserve credits. Read the returned snippets and listen manually; an HTTP success is not proof of language quality. Test Lens photo upload and live microphone separately in the browser. The live V14 Telugu request returned 400, while English and Prism returned results. V15 requires live retesting after deployment.
+
+## V16 — mobile-friendly atlas and AI workflows
+
+The existing desktop layout is preserved. At widths of 850px and below, the map controls, atlas canvas, AI map composer, selected site card and directory flow vertically instead of covering one another. A Browse sites shortcut opens the directory; map selections bring the site card into view. Touch targets are enlarged, vertical scrolling is allowed over the atlas, and its +/− controls handle zoom. Longer names may be omitted on smaller canvases to avoid overlapping labels; the directory still lists the sites. The temple guide, Lens and story journey use single-column layouts and larger input text on phones. No new paid API calls are introduced.
+
+Offline checks: `python -m unittest discover -s tests -q`, `node tests/test_demo.js`, `node tests/test_language_ui.js`, `node tests/test_mobile_ui.js`, and the optional `node tests/test_atlas_render.js` (requires @napi-rs/canvas, includes three phone canvas sizes). These are code/renderer tests, not a complete browser or mobile-device test. After deploying, verify the atlas, language selector, microphone permission, camera upload, narration and Prism on a real mobile browser.
