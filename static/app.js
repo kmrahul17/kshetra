@@ -10,6 +10,7 @@ async function api(url,opts){
   const r=await fetch(url,{...opts,headers});
   let j;try{j=await r.json()}catch{throw Error('Server returned a non-JSON response. Check the local terminal.')}
   if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Request failed: '+r.status);
+  if(r.ok&&url.startsWith("/api/"))recordDemoOutput(url,j);
   return j;
 }
 const post=(url,x)=>api(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});
@@ -62,10 +63,10 @@ function recordCard(p){
 }
 function select(t,pan){
  if(!t)return;$('previewAudio')?.pause();current=t;templeHistory=[];section='all';step=0;$('profile').hidden=true;document.querySelectorAll('.temple').forEach(b=>{const on=b.dataset.id===t.id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});map?.setItems(visible(),current);renderPreview(t);
- if(pan&&map)map.focus(t);
+ if(pan&&map){map.focus(t);if(t.kind!=="location")offerTempleHint(t);}
 }
 function activateView(view){
- if(view!=='atlas'){$('previewAudio')?.pause();$('mapAudio')?.pause();}if(view!=='temple')$('audio')?.pause();activeView=view;$('explore').hidden=view!=='atlas';$('profile').hidden=view!=='temple'&&view!=='compare';$('chronology').hidden=view!=='connections';if(view!=='connections')$('trailAudio')?.pause();$('pageFooter').hidden=view==='atlas';
+ if(view!=='atlas'){hideHint();$('previewAudio')?.pause();$('mapAudio')?.pause();}if(view!=='temple')$('audio')?.pause();activeView=view;$('explore').hidden=view!=='atlas';$('profile').hidden=view!=='temple'&&view!=='compare';$('chronology').hidden=view!=='connections';if(view!=='connections')$('trailAudio')?.pause();$('pageFooter').hidden=view==='atlas';
  document.querySelector('nav a[href="#explore"]').classList.toggle('nav-active',view==='atlas');$('navConnections').classList.toggle('nav-active',view==='connections');
  window.scrollTo({top:0,behavior:'instant'});if(view==='atlas'){document.title='Kshetra — Sacred Geography';requestAnimationFrame(()=>map?.draw())}
 }
@@ -208,7 +209,7 @@ function renderTimeline(){
   [data,cities,trails]=await Promise.all([api('/api/temples'),api('/api/cities'),api('/api/trails')]);
   $('curatedCount').textContent=data.length;$('evidenceCount').textContent=data.reduce((n,t)=>n+t.profile.length,0);
   stateCities();
-  try{const s=await api('/api/status');$('accessPanel').hidden=!s.access_required;$('status').textContent=s.key_configured?'Sarvam key configured · local cap '+s.local_cap:'Read-only mode · configure Sarvam key'}catch{$('status').textContent='Status unavailable'}
+  try{const s=await api('/api/status');$('accessPanel').hidden=!s.access_required;$('status').textContent=s.key_configured?'Sarvam key configured':'Read-only mode';$('status').title='Local estimated cap: '+s.local_cap+' · not your account balance'}catch{$('status').textContent='Status unavailable'}
   map=new HeritageAtlas($('atlasCanvas'),t=>select(t,true),mode=>{$('mapMode').textContent=mode});document.fonts?.ready.then(()=>map?.draw());
   $('tiltMap').onclick=()=>{const is3d=map.toggle();$('tiltMap').setAttribute('aria-pressed',String(!is3d));$('tiltMap').textContent=is3d?'Top View':'3D View'};
   $('rotateMap').onclick=()=>map.rotate();$('focusMap').onclick=()=>{if(current)map.centerOn(current);else map.overview()};$('resetMap').onclick=()=>{map.overview();$('tiltMap').setAttribute('aria-pressed','false');$('tiltMap').textContent='Top View';$('previewAudio')?.pause();$('preview').hidden=true};$('zoomIn').onclick=()=>map.adjustZoom(1.2);$('zoomOut').onclick=()=>map.adjustZoom(.83);
@@ -218,7 +219,7 @@ function renderTimeline(){
   $('smartSearch').onclick=smartSearch;$('smartQuery').onkeydown=e=>{if(e.key==='Enter')smartSearch()};$('smartQuery').oninput=()=>mapVoice=false;
   $('smartMic').onclick=()=>{$('mapGuide').hidden=false;startRecording($('smartMic'),$('smartQuery'),$('searchStatus'),r=>{mapVoice=true;if($('mapMatch').checked&&LANGS.some(([id])=>id===r.language_code)){$('mapLang').value=r.language_code;preferredLang=r.language_code;}})};
   $('clearSearch').onclick=()=>{smartIds=null;$('smartQuery').value='';$('coverage').value='all';$('clearSearch').hidden=true;$('searchStatus').textContent='AI search cleared.';renderList();fitCity()};
-  $('timelineFilter').onchange=renderTimeline;setupLens();setupTrails();setupStory();
+  $('timelineFilter').onchange=renderTimeline;setupLens();setupTrails();setupStory();setupDemo();
   changeCity();renderTimeline();window.addEventListener('hashchange',route);route();if(activeView==='atlas'&&selectedCurated().length)select(selectedCurated().find(t=>t.id==='ramappa')||selectedCurated()[0],false);
   $('collapseDirectory').onclick=()=>{const pane=$('explore');const collapsed=pane.classList.toggle('directory-collapsed');$('collapseDirectory').setAttribute('aria-expanded',String(!collapsed));$('collapseDirectory').textContent=collapsed?'›':'‹';requestAnimationFrame(()=>map?.draw());};
   document.querySelectorAll('[data-map-prompt]').forEach(b=>b.onclick=()=>{if(b.dataset.telugu)$('mapLang').value='te-IN';$('smartQuery').value=b.dataset.mapPrompt;smartSearch()});
@@ -268,12 +269,12 @@ function chooseLensContext(id){
 function renderLensResult(r){
  const output=$('lensOutput');
  if(r.mode==='auto'){
-  output.innerHTML='<article class="record lens-visual"><span class="label">Visual reading · AI interpretation</span><h3>What the photo may show</h3><p>'+esc(r.observation)+'</p></article><div class="lens-match-title"><h3>'+(r.matches.length?'Possible heritage matches':'Location not established')+'</h3><span class="small-muted">'+esc(r.catalog_size)+' researched sites · '+esc(r.artifact_count||0)+' detailed artifacts</span></div><p class="small-muted">'+esc(r.context)+'</p>'+r.matches.map(m=>'<article class="lens-match-card"><div class="lens-match-photo photo-slot" aria-label="Site overview photograph, not an artifact match"><span class="mini-shrine"></span></div><div class="lens-match-body"><span class="label">'+(m.artifact?'Documented artifact clues':m.match_basis==='photo_comparison'?'Photo comparison · possible match':'Possible catalog match')+'</span><h4>'+esc(m.artifact||m.name)+'</h4>'+(m.artifact?'<p><strong>'+esc(m.name)+'</strong></p>':'')+'<p class="small-muted">'+esc(m.city+' · '+m.region)+'</p><p>'+esc(m.reason)+'</p>'+(m.reference_url?'<a class="lens-reference" href="'+esc(m.reference_url)+'" target="_blank" rel="noopener">Compare source illustration · '+esc(m.reference_label)+' ↗</a>':'')+'<details><summary>Supporting records ('+m.sources.length+')</summary>'+m.sources.map(p=>'<div class="lens-match-source"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.id+' · '+p.title)+' ↗</a><p>'+esc(p.text)+'</p></div>').join('')+'</details><div class="lens-match-actions"><button class="secondary" data-use-context="'+esc(m.site_id)+'" aria-pressed="false">Use as context</button><button class="secondary" data-open-site="'+esc(m.site_id)+'">View site →</button></div></div></article>').join('')+'<p class="note">'+esc(r.warning)+'</p>';
+  output.innerHTML='<article class="record lens-visual"><span class="label">Visual reading · AI interpretation</span><h3>What the photo may show</h3><p>'+esc(r.observation)+'</p></article><div class="lens-match-title"><h3>'+(r.matches.length?'Possible heritage matches':'Location not established')+'</h3><span class="small-muted">'+esc(r.catalog_size)+' researched sites · '+esc(r.artifact_count||0)+' detailed artifacts</span></div><p class="small-muted">'+esc(r.context)+'</p>'+r.matches.map(m=>'<article class="lens-match-card"><div class="lens-match-photo photo-slot" aria-label="Site overview photograph, not an artifact match"><span class="mini-shrine"></span></div><div class="lens-match-body"><span class="label">'+(m.photo_similarity==='different'?'Text candidate · visual differences':m.photo_similarity==='distinctive'?'Distinctive photo similarities':m.artifact?'Documented artifact clues':m.match_basis==='photo_comparison'?'Photo comparison · possible match':'Possible catalog match')+'</span><h4>'+esc(m.artifact||m.name)+'</h4>'+(m.artifact?'<p><strong>'+esc(m.name)+'</strong></p>':'')+'<p class="small-muted">'+esc(m.city+' · '+m.region)+'</p><p>'+esc(m.reason)+'</p>'+(m.reference_url?'<a class="lens-reference" href="'+esc(m.reference_url)+'" target="_blank" rel="noopener">Compare source illustration · '+esc(m.reference_label)+' ↗</a>':'')+'<details><summary>Supporting records ('+m.sources.length+')</summary>'+m.sources.map(p=>'<div class="lens-match-source"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.id+' · '+p.title)+' ↗</a><p>'+esc(p.text)+'</p></div>').join('')+'</details><div class="lens-match-actions"><button class="secondary" data-use-context="'+esc(m.site_id)+'" aria-pressed="false">Use as context</button><button class="secondary" data-open-site="'+esc(m.site_id)+'">View site →</button></div></div></article>').join('')+'<p class="note">'+esc(r.warning)+'</p>';
   if(r.photo_comparison){
-   const pc=r.photo_comparison,section=document.createElement('section');section.className='lens-photo-comparison';
+   const pc=r.photo_comparison,section=document.createElement('details');section.className='lens-photo-comparison';section.open=!r.matches.length;
    const labels={distinctive:'Distinctive similarities',general:'Shared subject',different:'Visible differences',unclear:'Unclear'};
-   section.innerHTML='<span class="label">Gemma 4 · visual reference comparison</span><h3>'+ (pc.status==='compared'?'Compare reference photos':'Reference comparison unavailable') +'</h3><p class="small-muted">'+esc(pc.note)+'</p><div class="lens-reference-grid">'+pc.references.map(ref=>'<article class="lens-reference-item"><img src="'+esc(ref.photo.local)+'" alt="'+esc(ref.subject+' at '+ref.name)+'"><div><strong>'+esc(ref.name)+'</strong><p>'+esc(labels[ref.similarity]||ref.subject)+'</p>'+(ref.reason?'<p>'+esc(ref.reason)+'</p>':'')+'<a href="'+esc(ref.photo.source)+'" target="_blank" rel="noopener">'+esc(ref.photo.artist+' · '+ref.photo.license)+' ↗</a><small>Resized photo</small></div></article>').join('')+'</div>';
-   output.querySelector('.lens-match-title').before(section);
+   section.innerHTML='<summary>'+ (pc.status==='compared'?'Compare '+pc.references.length+' reference photos · Gemma 4':'Reference comparison unavailable') +'</summary><p class="small-muted">'+esc(pc.note)+'</p><div class="lens-reference-grid">'+pc.references.map(ref=>'<article class="lens-reference-item"><img src="'+esc(ref.photo.local)+'" alt="'+esc(ref.subject+' at '+ref.name)+'"><div><strong>'+esc(ref.name)+'</strong><p>'+esc(labels[ref.similarity]||ref.subject)+'</p>'+(ref.reason?'<p>'+esc(ref.reason)+'</p>':'')+'<a href="'+esc(ref.photo.source)+'" target="_blank" rel="noopener">'+esc(ref.photo.artist+' · '+ref.photo.license)+' ↗</a><small>Resized photo</small></div></article>').join('')+'</div>';
+   output.querySelector('.lens-match-title').after(section);
   }
   output.querySelectorAll('[data-use-context]').forEach(b=>{const t=data.find(x=>x.id===b.dataset.useContext);const slot=b.closest('.lens-match-card').querySelector('.photo-slot');const ref=r.photo_comparison?.references.find(ref=>ref.site_id===b.dataset.useContext);if(ref?.file){slot.setAttribute('aria-label','Attributed reference photo, not confirmed match');mountPhoto(ref.file,slot)}else if(t?.photos?.[0])mountPhoto(t.photos[0],slot);b.onclick=()=>{chooseLensContext(b.dataset.useContext);$('lensFollowQuestion').focus()}});
   output.querySelectorAll('[data-open-site]').forEach(b=>b.onclick=()=>{$('lensDialog').close();goToTemple(data.find(t=>t.id===b.dataset.openSite))});
@@ -285,11 +286,12 @@ function renderLensResult(r){
 function setupLens(){
  const options='<option value="auto">Not sure — identify automatically</option>'+data.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>').join('');
  $('lensTemple').innerHTML=options;$('lensContext').innerHTML=options;$('lensLanguage').innerHTML=LANGS.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('');
- $('navLens').onclick=()=>openLens();$('closeLens').onclick=()=>$('lensDialog').close();$('lensDialog').onclose=()=>{$('lensAudio').pause();lensEpoch++};
+ $('navLens').onclick=()=>openLens();$('closeLens').onclick=()=>$('lensDialog').close();$('lensDialog').onclose=()=>{$('lensAudio').pause();lensEpoch++;sampleEpoch++};
+ document.querySelectorAll('[data-lens-sample]').forEach(b=>b.onclick=()=>loadLensSample(b.dataset.lensSample));
  $('lensTemple').onchange=()=>{resetLensResult();updateLensScope()};$('lensContext').onchange=()=>chooseLensContext($('lensContext').value);
  document.querySelectorAll('[data-lens-prompt]').forEach(b=>b.onclick=()=>{$('lensQuestion').value=b.dataset.lensPrompt;});
- for(const input of [$('lensFile'),$('lensCamera')])input.onchange=()=>{const file=input.files[0];if(!file)return;if(file.size>8000000){$('lensClearPhoto').click();$('lensStatus').textContent='Choose a photo under 8 MB.';return}lensFile=file;if(lensUrl)URL.revokeObjectURL(lensUrl);lensUrl=URL.createObjectURL(file);$('lensPreview').src=lensUrl;$('lensPreview').hidden=false;$('lensPlaceholder').hidden=true;$('lensClearPhoto').hidden=false;$('lensPermission').checked=false;resetLensResult();$('lensStatus').textContent='Photo ready. Confirm permission and select Identify & explain.';};
- $('lensClearPhoto').onclick=()=>{if(lensUrl)URL.revokeObjectURL(lensUrl);lensUrl=null;lensFile=null;$('lensFile').value='';$('lensCamera').value='';$('lensPreview').removeAttribute('src');$('lensPreview').hidden=true;$('lensPlaceholder').hidden=false;$('lensClearPhoto').hidden=true;$('lensPermission').checked=false;resetLensResult();$('lensStatus').textContent='Upload a photo to begin.';};
+ for(const input of [$('lensFile'),$('lensCamera')])input.onchange=()=>{const file=input.files[0];if(!file)return;sampleEpoch++;$('lensSampleCredit').hidden=true;if(file.size>8000000){$('lensClearPhoto').click();$('lensStatus').textContent='Choose a photo under 8 MB.';return}lensFile=file;if(lensUrl)URL.revokeObjectURL(lensUrl);lensUrl=URL.createObjectURL(file);$('lensPreview').src=lensUrl;$('lensPreview').hidden=false;$('lensPlaceholder').hidden=true;$('lensClearPhoto').hidden=false;$('lensPermission').checked=false;resetLensResult();$('lensStatus').textContent='Photo ready. Confirm permission and select Identify & explain.';};
+ $('lensClearPhoto').onclick=()=>{sampleEpoch++;$('lensSampleCredit').hidden=true;if(lensUrl)URL.revokeObjectURL(lensUrl);lensUrl=null;lensFile=null;$('lensFile').value='';$('lensCamera').value='';$('lensPreview').removeAttribute('src');$('lensPreview').hidden=true;$('lensPlaceholder').hidden=false;$('lensClearPhoto').hidden=true;$('lensPermission').checked=false;resetLensResult();$('lensStatus').textContent='Upload a photo to begin.';};
  $('analyseLens').onclick=async()=>{
   const out=$('lensStatus');if(!lensFile){out.textContent='Select a photo first.';return}if(!$('lensPermission').checked){out.textContent='Please confirm photo permission.';return}
   if(lensFile.size>8000000){out.textContent='Choose a photo under 8 MB.';return}
@@ -356,4 +358,68 @@ function setupTrails(){
  $('trailListen').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailListen'),$('trailStatus'),async()=>{const a=await post('/api/speak',{text:r.answer.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700),language:r.language});if(trailResult!==r)return;$('trailAudio').src='data:audio/wav;base64,'+a.audio;$('trailAudio').hidden=false;try{await $('trailAudio').play()}catch{}$('trailStatus').textContent='Bulbul narration ready'})};
  $('trailReview').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailReview'),$('trailReviewOutput'),async()=>{const a=await post('/api/trail/review',{trail_id:r.trail,answer:r.original_answer.slice(0,2000)});if(trailResult!==r)return;$('trailReviewOutput').textContent='Prism: '+a.assessment+'. '+a.warning})};
  if(trails.length)chooseTrail(trails[0].id);
+}
+
+// V13 guided discovery. This state reflects returned outputs, never assumed connectivity.
+const DEMO_PRODUCTS=[["Token Factory","Gemma 4 · image understanding"],["Sarvam 105B","Historical reasoning and map actions"],["Saaras","Voice recognition"],["Sarvam Translate","Regional-language responses"],["Bulbul","Spoken heritage stories"]];
+const demoOutputs=new Set();
+let sampleEpoch=0,hintTimer=null,hintHandler=null;
+function recordDemoOutput(url,r){
+ if(!r||typeof r!=="object")return;
+ const p=[...(Array.isArray(r.providers)?r.providers:[]),r.provider||""].filter(x=>typeof x==="string");
+ if(url==="/api/lens"&&r.observation)demoOutputs.add("Token Factory");
+ if(p.some(x=>x.includes("105B"))&&url.startsWith("/api/"))demoOutputs.add("Sarvam 105B");
+ if(p.some(x=>x.includes("Translate")))demoOutputs.add("Sarvam Translate");
+ if(p.some(x=>x.includes("Saaras"))&&r.transcript)demoOutputs.add("Saaras");
+ if(p.some(x=>x.includes("Bulbul"))&&r.audio)demoOutputs.add("Bulbul");
+ if($("demoServices"))renderDemoServices();
+}
+function renderDemoServices(){
+ $("demoProgress").textContent=demoOutputs.size?demoOutputs.size+"/5 outputs received":"5 integrations";
+ $("demoServices").innerHTML=DEMO_PRODUCTS.map(([name,desc])=>'<li><span><strong>'+esc(name)+'</strong><small>'+esc(desc)+'</small></span><span class="demo-service-state '+(demoOutputs.has(name)?'received':'')+'">'+(demoOutputs.has(name)?'Output received':'Not tried')+'</span></li>').join("");
+}
+function seenHint(key){try{return localStorage.getItem("kshetra-v13-"+key)==="1"}catch{return false}}
+function markHint(key){try{localStorage.setItem("kshetra-v13-"+key,"1")}catch{}}
+function hideHint(){clearTimeout(hintTimer);$("discoveryHint").hidden=true;hintHandler=null}
+function showHint(key,title,text,action,fn){
+ if(seenHint(key)||!$("discoveryHint").hidden||document.querySelector("dialog[open]"))return;
+ markHint(key);$("hintTitle").textContent=title;$("hintText").textContent=text;$("hintAction").textContent=action;hintHandler=fn;$("discoveryHint").hidden=false;
+ clearTimeout(hintTimer);hintTimer=setTimeout(hideHint,14000);
+}
+function offerTempleHint(t){
+ if(activeView!=="atlas"||!t||!$("demoDialog")||!seenHint("welcome"))return;
+ showHint("temple","Explore in your language","Open the temple guide for source-backed history and audio.", "Open guide",()=>{goToTemple(t)});
+}
+function showDemo(){hideHint();renderDemoServices();$("demoApiStatus").textContent=$("status").textContent;if(!$("demoDialog").open)$("demoDialog").showModal()}
+function setupDemo(){
+ $("navDemo").onclick=showDemo;$("atlasPowered").onclick=showDemo;$("closeDemo").onclick=()=>$("demoDialog").close();
+ $("hintClose").onclick=hideHint;$("hintAction").onclick=()=>{const fn=hintHandler;hideHint();fn?.()};
+ renderDemoServices();
+ document.querySelectorAll("[data-demo-action]").forEach(b=>b.onclick=()=>runDemoAction(b.dataset.demoAction));
+ if(activeView==="atlas")setTimeout(()=>{if(activeView==="atlas")showHint("welcome","New to Kshetra?","Try the Sarvam-powered guide, voice, image discovery and stories.","Try demo",showDemo)},700);
+}
+function runDemoAction(step){
+ $("demoDialog").close();hideHint();
+ const t=data.find(t=>t.id==="ramappa");
+ if(step==="lens"){openLens();loadLensSample("nandi");return}
+ if(step==="map"){$("navGuide").click();$("mapLang").value="en-IN";$("smartQuery").value="Show Shiva temples in Telangana";$("searchStatus").textContent="Press Explore, or record your own question.";return}
+ if(step==="telugu"&&t){goToTemple(t);$("lang").value="te-IN";preferredLang="te-IN";$("mapLang").value="te-IN";$("question").value="రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?";$("question").focus();return}
+ if(step==="story"&&t){goToTemple(t);openStory(t);return}
+ if(step==="trail"){location.hash="connections";route();const trail=trails.find(t=>t.id==="kakatiya");if(trail){chooseTrail(trail.id);$("trailQuestion").value="What connects these sites?"}return}
+}
+async function loadLensSample(kind){
+ const name=kind==="dancer"?"Madanika Sculptures at Ramappa Temple, Palampet, Telangana.png":"Nandi Bull Lepakshi.jpg";
+ const request=++sampleEpoch;resetLensResult();$("lensSampleCredit").hidden=true;$("lensPermission").checked=false;lensFile=null;if(lensUrl)URL.revokeObjectURL(lensUrl);lensUrl=null;$("lensPreview").hidden=true;$("lensPlaceholder").hidden=false;$("lensClearPhoto").hidden=true;
+ const out=$("lensStatus");out.textContent="Loading attributed sample photo…";
+ try{
+  const item=(await galleryPromise)[name];if(!item?.local)throw Error("Sample not available");
+  const response=await fetch(item.local);if(!response.ok)throw Error("Sample not available");
+  const blob=await response.blob();if(request!==sampleEpoch||!$("lensDialog").open)return;
+  if(lensUrl)URL.revokeObjectURL(lensUrl);
+  lensFile=new File([blob],"heritage-sample.jpg",{type:"image/jpeg"});lensUrl=URL.createObjectURL(lensFile);
+  $("lensFile").value="";$("lensCamera").value="";$("lensPreview").src=lensUrl;$("lensPreview").hidden=false;$("lensPlaceholder").hidden=true;$("lensClearPhoto").hidden=false;
+  $("lensTemple").value="auto";$("lensQuestion").value="";$("lensComparePhotos").checked=true;updateLensScope();
+  const credit=$("lensSampleCredit");credit.hidden=false;credit.textContent="Curated demonstration photo · ";const link=document.createElement("a");link.href=item.source;link.target="_blank";link.rel="noopener";link.textContent=item.artist+" · "+item.license+" ↗";credit.append(link);
+  out.textContent="Sample ready. Confirm permission and press Identify & explain to make the API requests.";
+ }catch(e){if(request===sampleEpoch){out.textContent="Sample unavailable. You can still upload a photo.";}}
 }

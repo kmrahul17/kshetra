@@ -206,7 +206,7 @@ def narrate(q:Narration):
     if len(spoken)>2000:raise HTTPException(422,"Narration exceeds prototype limit")
     audio=call("/text-to-speech",{"model":"bulbul:v4-flash","speaker":"shubh_enhi_ads","text":spoken,"language_code":q.language},len(spoken)*.002)
     if not audio.get("audios"):raise HTTPException(502,"No audio generated")
-    return {"audio":audio["audios"][0],"text":spoken,"provider":"Bulbul v4 Flash"}
+    return {"audio":audio["audios"][0],"text":spoken,"provider":"Bulbul v4 Flash","providers":["Bulbul v4 Flash"]+(["Sarvam Translate"] if q.language!="en-IN" else [])}
 @APP.post("/api/transcribe")
 def transcribe(file:UploadFile=File(...)):
     blob=file.file.read(2_000_001)
@@ -447,6 +447,7 @@ def discover_lens_matches(observation,display,question,language):
         obj={"matches":[]}
         status="matching_unavailable"
     else:status="no_match"
+    catalog_ok=status=="no_match"
     index={t["id"]:t for t in DATA}
     matches=[];seen=set()
     for m in artifact_matches:
@@ -468,28 +469,30 @@ def discover_lens_matches(observation,display,question,language):
         seen.add(site_id)
         matches.append({"site_id":site_id,"name":t["name"],"city":t["city"],"region":t["region"],"reason":translate(reason,language),"match_basis":"catalog_text","sources":[records[i] for i in dict.fromkeys(ids)]})
     if matches:status="possible_matches"
-    elif obj["matches"]:status="matching_unavailable"
+    elif obj["matches"]:status="matching_unavailable";catalog_ok=False
     notes={
         "possible_matches":"These are possible catalog matches, not confirmed photo locations. Compare the clues and sources; choose a site only as context.",
         "no_match":f"No specific match was established among the {len(DATA)} researched sites. The photograph may depict another site or a common sculpture.",
         "matching_unavailable":"Catalog matching failed or its response could not be validated. The visual reading is still available; check API access and budget, or select a known site."
     }
-    return {"mode":"auto","observation":display,"original_observation":observation,"context":notes[status],"status":status,"matches":matches,"catalog_size":len(DATA),"artifact_count":len(ARTIFACTS),"language":language,"providers":["Gemma 4 via Sarvam Token Factory","Sarvam 105B Conversations"]+(["Sarvam Translate"] if language!="en-IN" else []),"warning":"Matches compare AI-described visual clues with reviewed records, not image pixels. Reference illustrations are linked for human comparison; photo location remains unconfirmed."}
+    return {"mode":"auto","observation":display,"original_observation":observation,"context":notes[status],"status":status,"matches":matches,"catalog_size":len(DATA),"artifact_count":len(ARTIFACTS),"language":language,"providers":["Gemma 4 via Sarvam Token Factory"]+(["Sarvam 105B Conversations"] if catalog_ok else [])+(["Sarvam Translate"] if language!="en-IN" else []),"catalog_call_succeeded":catalog_ok,"warning":"Matches compare AI-described visual clues with reviewed records, not image pixels. Reference illustrations are linked for human comparison; photo location remains unconfirmed."}
 
 def photo_shortlist(observation,matches):
-    # First cover distinct sites with comparable artifacts, rather than comparing a statue with an exterior.
-    if re.search(r"\b(?:nandi|(?:reclining|stone|carved|monolithic) bull|bull sculpture)\b",observation,re.I):
-        site_ids=["lepakshi","thousand","bull"]
-        pool=[(sid,ref) for sid in site_ids for ref in PHOTO_REFS.get(sid,[])[:1]]
-    elif re.search(r"\b(?:female dancer|dancing woman|female figure|madanika|nartaki|apsara)\b",observation,re.I):
-        pool=[("ramappa",ref) for ref in PHOTO_REFS.get("ramappa",[])[:3]]
-    elif re.search(r"\b(?:tower|vimana|gopuram|gateway|exterior|fort|temple complex|temple building)\b",observation,re.I):
-        pool=[]
+    # Subject keywords are data-driven; adding a site/reference does not require new Python cases.
+    # One reference from each distinct site before considering alternate angles.
+    eligible={}
+    for sid,refs in PHOTO_REFS.items():
+        found=[r for r in refs if any(re.search(r"\b"+re.escape(term)+r"\b",observation,re.I) for term in r.get("keywords",[]) if term)]
+        if found:eligible[sid]=found
+    pool=[]
+    for n in range(3):
+        for sid,refs in eligible.items():
+            if n<len(refs):pool.append((sid,refs[n]))
+    if not pool and re.search(r"\b(?:tower|vimana|gopuram|gateway|exterior|fort|temple complex|temple building)\b",observation,re.I):
         for m in matches[:3]:
             t=temple(m["site_id"])
             if t.get("photos") and m["sources"]:
                 pool.append((t["id"],{"file":t["photos"][0],"source_id":m["sources"][0]["id"],"subject":"Site overview"}))
-    else:pool=[]
     output=[]
     for site,ref in pool[:3]:
         photo=GALLERY.get(ref["file"],{})
@@ -567,6 +570,9 @@ def compare_reference_photos(result,upload,language):
         result["matches"].append({"site_id":t["id"],"name":t["name"],"city":t["city"],"region":t["region"],
             "reason":reason,"match_basis":"photo_comparison","sources":[ref["source"]]})
         existing.add(t["id"])
+    for m in result["matches"]:
+        compared=next((ref for ref in public_refs if ref["site_id"]==m["site_id"]),None)
+        if compared:m["photo_similarity"]=compared["similarity"]
     result["matches"].sort(key=lambda m:site_rank.get(m["site_id"],0),reverse=True)
     result["matches"]=result["matches"][:3]
     if result["matches"]:

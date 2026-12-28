@@ -223,6 +223,21 @@ class API(unittest.TestCase):
             for ref in refs:
                 self.assertIn(ref["source_id"],{p["id"] for p in app.temple(site)["profile"]})
                 self.assertIn(ref["file"],app.GALLERY)
+    def test_reference_shortlist_extendable_without_site_code(self):
+        # A synthetic subject tag attached to an existing valid reference is enough
+        # to make it retrievable; no site-specific branch is required.
+        ref=app.PHOTO_REFS["lepakshi"][0].copy()
+        ref["keywords"]=["rare sample motif"]
+        with patch("app.PHOTO_REFS",{"lepakshi":[ref]}):
+            refs=app.photo_shortlist("A rare sample motif carved in stone.",[])
+        self.assertEqual([r["site_id"] for r in refs],["lepakshi"])
+    def test_lens_catalog_failure_not_marked_as_success(self):
+        obs="Dark stone female dancer on a pillar, arms lifted above her head, one leg raised and two figures at her feet."
+        with patch("app.call",return_value={"choices":[{"message":{"content":obs}}]}),patch("app.chat",side_effect=app.HTTPException(429,"Budget reached")):
+            r=self.client.post("/api/lens",data={"permission":"true"},files=self.lens_photo()).json()
+        self.assertFalse(r["catalog_call_succeeded"])
+        self.assertNotIn("Sarvam 105B Conversations",r["providers"])
+        self.assertEqual(r["matches"][0]["site_id"],"ramappa")
     def test_lens_photo_comparison_ranks_distinctive_reference(self):
         obs="A reclining bull, possibly Nandi, with ornamental necklaces."
         response={"comparisons":[{"id":"A","similarity":"distinctive","reason":"Matching neck ornament and pale stone."},{"id":"B","similarity":"different","reason":"Dark stone and different neck pattern."},{"id":"C","similarity":"general","reason":"Same subject but distinctive details differ."}]}
