@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kshetra temple emblem">
+ <path fill="#934536" d="M32 3 24 19h16z"/>
+ <path fill="#f5f0e4" stroke="#302a20" stroke-width="3.8" stroke-linejoin="miter" d="M19 21h26v10H19zM13 32h38v11H13zM8 44h48v15H8z"/>
+ <path fill="none" stroke="#a65441" stroke-width="3" d="M26 59V48h12v11"/>
+ <path fill="none" stroke="#a68242" stroke-width="3.4" d="M2 60h60"/>
+</svg>

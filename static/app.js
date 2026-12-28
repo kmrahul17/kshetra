@@ -7,8 +7,8 @@ let preferredLang="en-IN",mapVoice=false;
 let locationIndex=new Map(),templeHistory=[],mapHistory=[],mapLast=null,activeView="atlas",profileId=null,voiceQuestion=false;
 async function api(url,opts){
   const headers=new Headers(opts?.headers);const code=$('accessCode')?.value;if(code)headers.set("X-Kshetra-Access-Code",code);
-  const r=await fetch(url,{...opts,headers});
-  let j;try{j=await r.json()}catch{throw Error('Server returned a non-JSON response. Check the local terminal.')}
+  let r;try{r=await fetch(url,{...opts,headers,signal:opts?.signal||(typeof AbortSignal.timeout==="function"?AbortSignal.timeout(210000):undefined)})}catch(e){throw Error(e.name==="TimeoutError"?"The AI request took too long. Wait before retrying.":"Unable to connect. Check your connection and try again.")}
+  let j;try{j=await r.json()}catch{throw Error('The server did not return a usable response. Try again later.')}
   if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Request failed: '+r.status);
   if(r.ok&&url.startsWith("/api/"))recordDemoOutput(url,j);
   return j;
@@ -115,8 +115,15 @@ function renderFlow(){
  $('stepText').textContent='Step '+(step+1)+' of 4 · '+descriptions[step];$('prev').disabled=step===0;$('next').disabled=step===3;
 }
 async function action(button,out,fn){
- if(button.disabled)return;button.disabled=true;out.classList.remove('error');out.textContent='Working…';
- try{await fn(out)}catch(e){out.textContent=e.message;out.classList.add('error')}finally{button.disabled=false}
+ if(button.disabled)return;button.disabled=true;out.classList.remove('error');out.textContent='Working… This can take a few moments.';out.setAttribute('aria-busy','true');
+ try{await fn(out)}catch(e){out.textContent=e.message;out.classList.add('error')}finally{button.disabled=false;out.removeAttribute('aria-busy')}
+}
+function renderPrismAssessment(target,r){
+ const labels={supported:'Supported by supplied evidence',partial:'Partially supported · review needed',unsupported:'Not supported by supplied evidence'};
+ target.textContent='';
+ const badge=document.createElement('strong');badge.className='prism-verdict '+r.assessment;badge.textContent='Prism · '+(labels[r.assessment]||'Assessment unavailable');target.append(badge);
+ const note=document.createElement('small');note.textContent=r.warning;target.append(note);
+ if(r.probabilities){const detail=document.createElement('small');detail.textContent='Model option probabilities: '+Object.entries(r.probabilities).map(([key,v])=>key+' '+Math.round(v*100)+'%').join(' · ');target.append(detail)}
 }
 function addBubble(target,role,message,sources=[]){
  const box=document.createElement('div');box.className='chat-bubble '+role;box.textContent=message;
@@ -128,11 +135,11 @@ function ask(){
  const selected=current.id,lang=$('lang').value,out=$('answer'),messages=$('templeMessages'),history=templeHistory.slice(-6),style=$('answerStyle').value,spoken=voiceQuestion;voiceQuestion=false;
  const welcome=messages.querySelector('.chat-welcome');if(welcome){const chips=welcome.querySelector('.question-chips');if(chips){chips.classList.add('followup-chips');$('profile').querySelector('.guide-composer-wrap').prepend(chips)}welcome.remove()}addBubble(messages,'user',question);$('question').value='';
  action($('ask'),out,async()=>{const result=await post('/api/ask',{temple_id:selected,question,language:lang,history,style});if(current?.id!==selected||activeView!=='temple'||!messages.isConnected)return;
- addBubble(messages,'assistant',result.answer,result.sources);out.textContent='';templeHistory.push({role:'user',content:question},{role:'assistant',content:result.answer.slice(0,1200)});templeHistory=templeHistory.slice(-6);
+ addBubble(messages,'assistant',result.answer,result.sources);out.textContent='';templeHistory.push({role:'user',content:question},{role:'assistant',content:(result.original_answer||result.answer).slice(0,1200)});templeHistory=templeHistory.slice(-6);
  const bubble=messages.lastElementChild,tools=document.createElement('div');appendCitationStatus(bubble,result.citation_integrity);tools.className='answer-tools';
  const trace=document.createElement('small');trace.textContent=[...(spoken?['Saaras v4']:[]),...(result.providers||[result.provider])].join(' → ');tools.append(trace);
  const play=document.createElement('button');play.className='secondary';play.textContent='▶ Listen';play.onclick=()=>action(play,out,async()=>{const spokenText=result.answer.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700);const r=await post('/api/speak',{text:spokenText,language:lang});if(!messages.isConnected)return;const audio=$('audio');audio.src='data:audio/wav;base64,'+r.audio;audio.hidden=false;try{await audio.play()}catch{}out.textContent='Bulbul audio ready';});tools.append(play);
- const check=document.createElement('button');check.className='secondary';check.textContent='Check with Prism';const assessment=document.createElement('p');assessment.className='assessment';check.onclick=()=>action(check,assessment,async()=>{const r=await post('/api/evidence/check',{temple_id:selected,answer:(result.original_answer||result.answer).slice(0,2000)});assessment.textContent='Prism: '+r.assessment+'. '+r.warning;});tools.append(check,assessment);bubble.append(tools);messages.scrollTop=messages.scrollHeight;
+ const check=document.createElement('button');check.className='secondary';check.textContent='Check with Prism';const assessment=document.createElement('p');assessment.className='assessment';check.onclick=()=>action(check,assessment,async()=>{const r=await post('/api/evidence/check',{temple_id:selected,answer:(result.original_answer||result.answer).slice(0,2000)});renderPrismAssessment(assessment,r);});tools.append(check,assessment);bubble.append(tools);messages.scrollTop=messages.scrollHeight;
  });
 }
 function listen(){
@@ -178,7 +185,7 @@ function smartSearch(){
   if(sequence!==mapSequence||activeView!=='atlas')return;
   addBubble($('mapMessages'),'assistant',result.answer,result.sources);const bubble=$('mapMessages').lastElementChild;appendCitationStatus(bubble,result.citation_integrity);
   const trace=document.createElement('small');trace.className='provider-trace';trace.textContent=[...(spoken?['Saaras v4']:[]),...(result.providers||[result.provider])].join(' → ');bubble.append(trace);
-  mapHistory.push({role:'user',content:question},{role:'assistant',content:result.answer.slice(0,1200)});mapHistory=mapHistory.slice(-6);mapLast={text:result.answer,language};$('mapListen').hidden=false;out.textContent='Sarvam 105B · '+result.action;
+  mapHistory.push({role:'user',content:question},{role:'assistant',content:(result.original_answer||result.answer).slice(0,1200)});mapHistory=mapHistory.slice(-6);mapLast={text:result.answer,language};$('mapListen').hidden=false;out.textContent='Sarvam 105B · '+result.action;
   if(result.action==='answer'){if($('mapAutoSpeak').checked)await playMapReply();return}
   if(result.action==='overview'){smartIds=null;$('clearSearch').hidden=true;$('coverage').value='all';renderList();map.overview();if($('mapAutoSpeak').checked)await playMapReply();return}
   const targets=data.filter(t=>result.ids.includes(t.id));
@@ -209,7 +216,7 @@ function renderTimeline(){
   [data,cities,trails]=await Promise.all([api('/api/temples'),api('/api/cities'),api('/api/trails')]);
   $('curatedCount').textContent=data.length;$('evidenceCount').textContent=data.reduce((n,t)=>n+t.profile.length,0);
   stateCities();
-  try{const s=await api('/api/status');$('accessPanel').hidden=!s.access_required;$('status').textContent=s.key_configured?'Sarvam key configured':'Read-only mode';$('status').title='Local estimated cap: '+s.local_cap+' · not your account balance'}catch{$('status').textContent='Status unavailable'}
+  try{const s=await api('/api/status');$('accessPanel').hidden=!s.access_required;$('status').textContent=s.key_configured?(s.public_demo?'Sarvam · shared demo':'Sarvam key configured'):'Read-only mode';$('status').title='Local estimated cap: '+s.local_cap+' · not your account balance'}catch{$('status').textContent='Status unavailable'}
   map=new HeritageAtlas($('atlasCanvas'),t=>select(t,true),mode=>{$('mapMode').textContent=mode});document.fonts?.ready.then(()=>map?.draw());
   $('tiltMap').onclick=()=>{const is3d=map.toggle();$('tiltMap').setAttribute('aria-pressed',String(!is3d));$('tiltMap').textContent=is3d?'Top View':'3D View'};
   $('rotateMap').onclick=()=>map.rotate();$('focusMap').onclick=()=>{if(current)map.centerOn(current);else map.overview()};$('resetMap').onclick=()=>{map.overview();$('tiltMap').setAttribute('aria-pressed','false');$('tiltMap').textContent='Top View';$('previewAudio')?.pause();$('preview').hidden=true};$('zoomIn').onclick=()=>map.adjustZoom(1.2);$('zoomOut').onclick=()=>map.adjustZoom(.83);
@@ -356,7 +363,7 @@ function setupTrails(){
  $('trailLang').innerHTML=LANGS.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('');
  $('trailAsk').onclick=askTrail;$('trailQuestion').onkeydown=e=>{if(e.key==='Enter')askTrail()};$('trailMic').onclick=()=>startRecording($('trailMic'),$('trailQuestion'),$('trailStatus'));
  $('trailListen').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailListen'),$('trailStatus'),async()=>{const a=await post('/api/speak',{text:r.answer.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700),language:r.language});if(trailResult!==r)return;$('trailAudio').src='data:audio/wav;base64,'+a.audio;$('trailAudio').hidden=false;try{await $('trailAudio').play()}catch{}$('trailStatus').textContent='Bulbul narration ready'})};
- $('trailReview').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailReview'),$('trailReviewOutput'),async()=>{const a=await post('/api/trail/review',{trail_id:r.trail,answer:r.original_answer.slice(0,2000)});if(trailResult!==r)return;$('trailReviewOutput').textContent='Prism: '+a.assessment+'. '+a.warning})};
+ $('trailReview').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailReview'),$('trailReviewOutput'),async()=>{const a=await post('/api/trail/review',{trail_id:r.trail,answer:r.original_answer.slice(0,2000)});if(trailResult!==r)return;renderPrismAssessment($('trailReviewOutput'),a)})};
  if(trails.length)chooseTrail(trails[0].id);
 }
 

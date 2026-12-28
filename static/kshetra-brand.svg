@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="707" height="111" viewBox="0 0 707 111" role="img" aria-label="Kshetra — The Living Heritage of Bharat">
+ <rect width="707" height="111" fill="#f3efe3"/>
+ <g transform="translate(24 17) scale(.98)">
+  <path fill="#934536" d="M32 3 24 19h16z"/>
+  <path fill="#f3efe3" stroke="#302a20" stroke-width="3.8" stroke-linejoin="miter" d="M19 21h26v10H19zM13 32h38v11H13zM8 44h48v15H8z"/>
+  <path fill="none" stroke="#a65441" stroke-width="3" d="M26 59V48h12v11"/>
+  <path fill="none" stroke="#a68242" stroke-width="3.4" d="M2 60h60"/>
+ </g>
+ <text x="112" y="54" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="56" fill="#29271e">Kshetra</text>
+ <text x="115" y="88" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="3.4" fill="#9b753e">THE LIVING HERITAGE OF BHARAT</text>
+</svg>

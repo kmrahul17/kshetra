@@ -163,3 +163,19 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em}
 
 .lens-photo-comparison summary{font:600 13px var(--sans);cursor:pointer;color:#80543a}
 .lens-photo-comparison summary+p{margin-top:8px}
+
+/* V14: heritage emblem, clearer controls, sticky Lens submission panel. */
+.brand-emblem{width:39px;height:39px;flex:0 0 auto;object-fit:contain}
+.brand{gap:11px}
+.lens-submit{position:sticky;bottom:0;z-index:2;background:#fbf6eb;border-top:1px solid #dacdb5;padding:8px 0 5px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -9px 12px #fbf6eb}
+.lens-submit .small-muted{margin:0}
+.lens-submit #analyseLens{width:100%;margin:0}
+.lens-submit label{line-height:1.35}
+.lens-v10 .lens-upload img{max-height:180px}
+.lens-v10 .lens-input{min-width:0}
+@media(max-width:850px){.brand-emblem{width:32px;height:32px}.brand{gap:8px}.brand small{font-size:8px;letter-spacing:1px}.lens-submit{position:static;box-shadow:none}.lens-v10 .lens-upload img{max-height:180px}.header-actions{min-width:0}}
+@media(max-width:420px){.brand small{font-size:7px;letter-spacing:.65px}.brand-emblem{width:28px;height:28px}.demo-nav{padding:6px 8px}}
+.prism-verdict{display:block;width:fit-content;padding:5px 8px;border-radius:5px;background:#e6e7db;color:#515e49;margin-bottom:4px;font-size:12px}
+.prism-verdict.partial{background:#f0e3c7;color:#765321}
+.prism-verdict.unsupported{background:#f3dcd5;color:#973d30}
+.assessment small,#trailReviewOutput small{display:block;font-size:11px;color:#776a57}

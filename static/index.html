@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/kshetra-emblem.svg">
+<link rel="stylesheet" href="/style.css?v=14">
 </head>
 <body>
 <header>
- <a class="brand" href="#explore"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Kshetra<small>THE LIVING HERITAGE OF BHARAT</small></span></a>
+ <a class="brand" href="#explore"><img class="brand-emblem" src="/kshetra-emblem.svg" alt="" width="46" height="46"><span>Kshetra<small>THE LIVING HERITAGE OF BHARAT</small></span></a>
  <nav><a class="nav-active" href="#explore">Atlas</a><button id="navLens" class="nav-lens">Kshetra Lens</button><button id="navGuide" class="nav-lens">AI Map Guide</button><a id="navConnections" href="#connections">Heritage Trails</a></nav>
  <div class="header-actions"><button id="navDemo" class="demo-nav" aria-haspopup="dialog">✧ Try demo</button><div id="status" class="status" role="status">Connecting…</div><div id="accessPanel" hidden><label for="accessCode">Project access code</label><input id="accessCode" type="password" autocomplete="off"></div></div>
 </header>
@@ -57,7 +58,7 @@
   <label for="lensTemple">Where was this taken?</label><select id="lensTemple"></select><p class="small-muted" id="lensScopeNote">Not sure? Automatic exploration searches the 23 curated sites and describes visual clues.</p>
   <label for="lensLanguage">Answer language</label><select id="lensLanguage"></select>
   <details class="lens-optional"><summary>Ask a specific question (optional)</summary><textarea id="lensQuestion" maxlength="350" rows="3" placeholder="What does this carving depict?"></textarea><div class="question-chips lens-prompts"><button class="secondary" data-lens-prompt="Describe the architectural features visible in this image.">Architecture</button><button class="secondary" data-lens-prompt="What recognizable iconographic attributes are visible in this image?">Iconography</button><button class="secondary" data-lens-prompt="What details are visible and what cannot be established from this photo?">What can we verify?</button></div></details>
-  <label class="lens-compare-option" id="lensCompareOption"><input id="lensComparePhotos" type="checkbox">Compare with reference photos when available (one extra vision request)</label><label class="consent"><input id="lensPermission" type="checkbox">I have permission to share this image with Sarvam for interpretation.</label><button id="analyseLens">Identify &amp; explain →</button><p class="small-muted">Photos are resized and metadata is removed. Do not upload private photos.</p>
+  <div class="lens-submit"><label class="lens-compare-option" id="lensCompareOption"><input id="lensComparePhotos" type="checkbox">Compare with reference photos when available (one extra vision request)</label><label class="consent"><input id="lensPermission" type="checkbox">I have permission to share this image with Sarvam for interpretation.</label><button id="analyseLens">Identify &amp; explain →</button><p class="small-muted">Photos are resized and metadata is removed. Do not upload private photos.</p></div>
  </div><div class="lens-result"><p id="lensStatus" role="status">Upload a photo to begin. You don't need to know the temple name.</p><div id="lensOutput" aria-live="polite"></div><button id="listenLens" class="secondary" hidden>▶ Listen to explanation</button><audio id="lensAudio" controls hidden></audio>
  <section id="lensFollowup" class="lens-followup" hidden><h3>Ask about this photo</h3><p class="small-muted">Follow-up questions reuse visual clues; the photo is not resent.</p><label for="lensContext">Historical context (optional)</label><select id="lensContext"></select><p id="lensContextNote" class="small-muted"></p><div id="lensTurns" class="chat-messages" aria-live="polite"></div><div class="trail-composer"><input id="lensFollowQuestion" maxlength="350" placeholder="What does the evidence establish?" aria-label="Lens follow-up"><button id="lensFollowAsk">Ask</button></div><p id="lensFollowStatus" class="small-muted" role="status"></p></section></div></div></dialog>
  <dialog id="storyDialog" class="lens-dialog story-dialog"><div class="lens-head"><div><p class="kicker">STORY JOURNEY</p><h2 id="storyName">Explore the story</h2><p>Listen to a short museum-style journey through reviewed records.</p></div><button class="secondary" id="closeStory" aria-label="Close story">×</button></div><div class="story-setup"><label for="storyLang">Narration language</label><select id="storyLang"></select><button id="generateStory">Create journey</button></div><p class="small-muted" id="storyStatus" role="status">Generate a journey to begin. Audio is created only when you choose Listen.</p><div id="storyContent" hidden><div id="storySteps" class="story-steps" aria-label="Story chapters"></div><div class="story-chapter"><div class="photo-slot story-photo"><span class="mini-shrine"></span></div><div class="story-copy"><p class="kicker" id="storyProgress"></p><h3 id="storyTitle"></h3><p id="storyNarration"></p><div class="answerSources" id="storySources"></div></div></div><div class="story-controls"><button class="secondary" id="storyPrev">← Previous</button><button id="storyListen">▶ Listen to chapter</button><button class="secondary" id="storyNext">Next →</button></div><audio id="storyAudio" controls hidden></audio><p class="small-muted" id="storyNote"></p></div></dialog>
@@ -77,6 +78,6 @@
  <footer id="pageFooter" hidden>© OpenStreetMap contributors · Source links accompany historical records · No claim of complete coverage. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map attribution</a></footer>
 </main>
 <script src="/atlas3d.js"></script>
-<script src="/app.js"></script>
+<script src="/app.js?v=14"></script>
 </body>
 </html>
