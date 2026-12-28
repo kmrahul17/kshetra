@@ -4,6 +4,22 @@ const LANGS = [['en-IN','English'],['te-IN','తెలుగు'],['hi-IN','ह�
 const SECTIONS = [['all','Overview'],['history','History'],['scriptures','Scriptures'],['tradition','Traditions'],['architecture','Architecture'],['festivals','Festivals'],['inscriptions','Inscriptions']];
 let data=[], trails=[], cities={}, osm=[], current=null, section='all', map, markers=[], smartIds=null, mapSequence=0, step=0, loadBusy=false;
 let preferredLang="en-IN",mapVoice=false;
+try{const saved=localStorage.getItem("kshetra-answer-language");if(LANGS.some(([id])=>id===saved))preferredLang=saved}catch{}
+const LANG_NAMES=["English","Telugu","Hindi","Tamil","Kannada","Malayalam","Marathi","Bengali","Gujarati","Punjabi","Odia"];
+function setLanguage(lang){
+ if(!LANGS.some(([id])=>id===lang))return;
+ preferredLang=lang;
+ for(const id of ["globalLang","mapLang","lang","lensLanguage","storyLang","trailLang"]){const el=$(id);if(el&&el.options?.length)el.value=lang}
+ try{localStorage.setItem("kshetra-answer-language",lang)}catch{}
+}
+function setupLanguage(){
+ const el=$("globalLang");
+ el.innerHTML=LANGS.map(([id,label],i)=>'<option value="'+id+'">'+esc(LANG_NAMES[i]+(id==="en-IN"?"":" · "+label))+'</option>').join("");
+ for(const id of ["globalLang","mapLang","lensLanguage","storyLang","trailLang"]){$(id).onchange=()=>setLanguage($(id).value)}
+ setLanguage(preferredLang);
+}
+function stripCitations(text){return text.replace(/\[\s*[A-Z]+[0-9]+(?:\s*[,;]\s*[A-Z]+[0-9]+)*\s*\]/g,"")}
+
 let locationIndex=new Map(),templeHistory=[],mapHistory=[],mapLast=null,activeView="atlas",profileId=null,voiceQuestion=false;
 async function api(url,opts){
   const headers=new Headers(opts?.headers);const code=$('accessCode')?.value;if(code)headers.set("X-Kshetra-Access-Code",code);
@@ -90,9 +106,9 @@ function renderProfile(){
  '<div class="temple-page"><aside class="temple-overview"><div class="overview-image"><div class="photo-slot" aria-label="Illustrative placeholder until credited photograph loads"><span class="mini-shrine"></span></div></div><div class="overview-content"><p class="kicker">'+esc(t.city+' · '+t.region)+'</p><h1>'+esc(t.name)+'</h1><div class="profile-meta"><span class="badge">'+esc(t.kind==='heritage'?'Historic monument':t.deity)+'</span><span class="badge unknown">'+esc(t.period)+'</span></div><p class="overview-summary">'+esc(t.summary)+'</p><div class="overview-actions"><button id="listen" class="secondary">▶ Audio tour</button><button id="storyJourney" class="secondary">Story journey</button><button id="profileLens" class="secondary">✧ Kshetra Lens</button></div><details id="sourceDrawer" class="source-drawer"><summary><span>Historical sources</span><span class="source-count">'+t.profile.length+'</span></summary><div class="tabs" role="group" aria-label="Profile sections">'+categories.map(([key,label])=>'<button data-section="'+key+'" class="'+(key===section?'active':'')+'">'+label+'</button>').join('')+'</div><div id="records"></div></details><details class="source-drawer" id="relatedDrawer" hidden><summary>Related heritage</summary><div id="relatedContent"></div></details><a class="location-link" href="'+esc(t.locationSource)+'" target="_blank" rel="noopener">'+esc(t.locationPrecision||'View location source')+' ↗</a></div></aside>'+
  '<section class="ai temple-guide"><div class="temple-guide-head"><div class="guide-icon">✧</div><div><h2>Kshetra Guide</h2><p>Powered by Sarvam AI</p></div><button class="secondary" id="clearChat">New chat</button></div><div class="guide-settings"><div><label for="lang">Language</label><select id="lang">'+LANGS.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('')+'</select></div><div><label for="answerStyle">Answer style</label><select id="answerStyle"><option value="concise">Quick answer</option><option value="story">Storyteller</option><option value="deep">Historical deep dive</option><option value="simple">Explain simply</option></select></div></div><div class="chat-messages" id="templeMessages" aria-live="polite"><div class="chat-welcome"><div class="guide-icon">✧</div><h3>What would you like to know?</h3><p>Explore the history and traditions of '+esc(t.name)+' in your own language.</p><div class="question-chips">'+prompts.map(([label,q])=>'<button class="secondary" data-question="'+esc(q)+'">'+label+' <span aria-hidden="true">↗</span></button>').join('')+'</div></div></div><div class="guide-composer-wrap"><div class="temple-composer"><input id="question" maxlength="350" aria-label="Ask the temple guide" placeholder="Ask in your own language…"><button id="mic" class="secondary" aria-label="Record question">🎙</button><button id="ask">Ask →</button></div><p id="answer" class="answer" role="status"></p><audio id="audio" controls hidden></audio><p class="guide-disclaimer">Answers use reviewed sources and distinguish history from tradition.</p></div></section></div>';
  if(t.photos?.[0])mountPhoto(t.photos[0],$('profile').querySelector('.photo-slot'));
- $('lang').value=preferredLang;$('lang').onchange=()=>{preferredLang=$('lang').value;$('mapLang').value=preferredLang};$('storyJourney').onclick=()=>openStory(t);
+ $('lang').value=preferredLang;$('lang').onchange=()=>setLanguage($('lang').value);$('storyJourney').onclick=()=>openStory(t);
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{section=b.dataset.section;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));renderRecords()});
- $('ask').onclick=ask;$('profile').querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.question;ask()});$('listen').onclick=listen;$('mic').onclick=()=>startRecording($('mic'),$('question'),$('answer'),()=>{voiceQuestion=true});
+ $('ask').onclick=ask;$('profile').querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.question;ask()});$('listen').onclick=listen;$('mic').onclick=()=>startRecording($('mic'),$('question'),$('answer'),r=>{voiceQuestion=true;if(LANGS.some(([id])=>id===r.language_code))setLanguage(r.language_code)});
  $('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});$('question').oninput=()=>voiceQuestion=false;$('profileLens').onclick=()=>openLens(t.id);
  $('clearChat').onclick=()=>{if($('ask').disabled)return;templeHistory=[];$('profile').querySelector('.guide-composer-wrap .followup-chips')?.remove();$('templeMessages').replaceChildren();addBubble($('templeMessages'),'assistant','A fresh conversation. What would you like to explore?');const chips=document.createElement('div');chips.className='question-chips followup-chips';prompts.forEach(([label,q])=>{const b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=()=>{$('question').value=q;ask()};chips.append(b)});$('profile').querySelector('.guide-composer-wrap').prepend(chips);$('answer').textContent='';$('audio').pause();$('audio').hidden=true;};
  renderRecords();renderConnections(t);
@@ -138,7 +154,7 @@ function ask(){
  addBubble(messages,'assistant',result.answer,result.sources);out.textContent='';templeHistory.push({role:'user',content:question},{role:'assistant',content:(result.original_answer||result.answer).slice(0,1200)});templeHistory=templeHistory.slice(-6);
  const bubble=messages.lastElementChild,tools=document.createElement('div');appendCitationStatus(bubble,result.citation_integrity);tools.className='answer-tools';
  const trace=document.createElement('small');trace.textContent=[...(spoken?['Saaras v4']:[]),...(result.providers||[result.provider])].join(' → ');tools.append(trace);
- const play=document.createElement('button');play.className='secondary';play.textContent='▶ Listen';play.onclick=()=>action(play,out,async()=>{const spokenText=result.answer.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700);const r=await post('/api/speak',{text:spokenText,language:lang});if(!messages.isConnected)return;const audio=$('audio');audio.src='data:audio/wav;base64,'+r.audio;audio.hidden=false;try{await audio.play()}catch{}out.textContent='Bulbul audio ready';});tools.append(play);
+ const play=document.createElement('button');play.className='secondary';play.textContent='▶ Listen';play.onclick=()=>action(play,out,async()=>{const spokenText=stripCitations(result.answer).slice(0,1700);const r=await post('/api/speak',{text:spokenText,language:lang});if(!messages.isConnected)return;const audio=$('audio');audio.src='data:audio/wav;base64,'+r.audio;audio.hidden=false;try{await audio.play()}catch{}out.textContent='Bulbul audio ready';});tools.append(play);
  const check=document.createElement('button');check.className='secondary';check.textContent='Check with Prism';const assessment=document.createElement('p');assessment.className='assessment';check.onclick=()=>action(check,assessment,async()=>{const r=await post('/api/evidence/check',{temple_id:selected,answer:(result.original_answer||result.answer).slice(0,2000)});renderPrismAssessment(assessment,r);});tools.append(check,assessment);bubble.append(tools);messages.scrollTop=messages.scrollHeight;
  });
 }
@@ -172,13 +188,13 @@ function appendCitationStatus(target,integrity){
 }
 async function playMapReply(){
  const item=mapLast;if(!item)return;
- const r=await post('/api/speak',{text:item.text.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700),language:item.language});
+ const r=await post('/api/speak',{text:stripCitations(item.text).slice(0,1700),language:item.language});
  if(item!==mapLast||activeView!=='atlas'||$('mapGuide').hidden)return;
  $('mapAudio').src='data:audio/wav;base64,'+r.audio;$('mapAudio').hidden=false;try{await $('mapAudio').play()}catch{}$('searchStatus').textContent='Bulbul narration ready';
 }
 function smartSearch(){
  const question=$('smartQuery').value.trim();if(!question||$('smartSearch').disabled)return;
- const chosen=$('mapAll').checked?'all':scope(),language=$('mapLang').value,sequence=mapSequence,spoken=mapVoice;mapVoice=false;preferredLang=language;
+ const chosen=$('mapAll').checked?'all':scope(),language=$('mapLang').value,sequence=mapSequence,spoken=mapVoice;mapVoice=false;setLanguage(language);
  $('mapGuide').hidden=false;$('mapAudio').pause();$('mapAudio').hidden=true;addBubble($('mapMessages'),'user',question);$('smartQuery').value='';
  action($('smartSearch'),$('searchStatus'),async out=>{
   const result=await post('/api/atlas/chat',{question,city:chosen,current_id:current?.id||null,language,history:mapHistory.slice(-6)});
@@ -224,12 +240,12 @@ function renderTimeline(){
   $('mapLang').innerHTML=LANGS.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('');$('mapLang').onchange=()=>preferredLang=$('mapLang').value;
   $('navGuide').onclick=()=>{location.hash='explore';route();$('mapGuide').hidden=false;$('smartQuery').focus();requestAnimationFrame(()=>map?.draw())};$('guideClose').onclick=()=>{$('mapGuide').hidden=true;$('mapAudio').pause();requestAnimationFrame(()=>map?.draw())};$('mapListen').onclick=()=>action($('mapListen'),$('searchStatus'),playMapReply);
   $('smartSearch').onclick=smartSearch;$('smartQuery').onkeydown=e=>{if(e.key==='Enter')smartSearch()};$('smartQuery').oninput=()=>mapVoice=false;
-  $('smartMic').onclick=()=>{$('mapGuide').hidden=false;startRecording($('smartMic'),$('smartQuery'),$('searchStatus'),r=>{mapVoice=true;if($('mapMatch').checked&&LANGS.some(([id])=>id===r.language_code)){$('mapLang').value=r.language_code;preferredLang=r.language_code;}})};
+  $('smartMic').onclick=()=>{$('mapGuide').hidden=false;startRecording($('smartMic'),$('smartQuery'),$('searchStatus'),r=>{mapVoice=true;if($('mapMatch').checked&&LANGS.some(([id])=>id===r.language_code)){setLanguage(r.language_code);}})};
   $('clearSearch').onclick=()=>{smartIds=null;$('smartQuery').value='';$('coverage').value='all';$('clearSearch').hidden=true;$('searchStatus').textContent='AI search cleared.';renderList();fitCity()};
-  $('timelineFilter').onchange=renderTimeline;setupLens();setupTrails();setupStory();setupDemo();
+  $('timelineFilter').onchange=renderTimeline;setupLens();setupTrails();setupStory();setupLanguage();setupDemo();
   changeCity();renderTimeline();window.addEventListener('hashchange',route);route();if(activeView==='atlas'&&selectedCurated().length)select(selectedCurated().find(t=>t.id==='ramappa')||selectedCurated()[0],false);
   $('collapseDirectory').onclick=()=>{const pane=$('explore');const collapsed=pane.classList.toggle('directory-collapsed');$('collapseDirectory').setAttribute('aria-expanded',String(!collapsed));$('collapseDirectory').textContent=collapsed?'›':'‹';requestAnimationFrame(()=>map?.draw());};
-  document.querySelectorAll('[data-map-prompt]').forEach(b=>b.onclick=()=>{if(b.dataset.telugu)$('mapLang').value='te-IN';$('smartQuery').value=b.dataset.mapPrompt;smartSearch()});
+  document.querySelectorAll('[data-map-prompt]').forEach(b=>b.onclick=()=>{if(b.dataset.telugu)setLanguage('te-IN');$('smartQuery').value=b.dataset.mapPrompt;smartSearch()});
  }catch(e){$('status').textContent=e.message}
 })();
 
@@ -276,11 +292,11 @@ function chooseLensContext(id){
 function renderLensResult(r){
  const output=$('lensOutput');
  if(r.mode==='auto'){
-  output.innerHTML='<article class="record lens-visual"><span class="label">Visual reading · AI interpretation</span><h3>What the photo may show</h3><p>'+esc(r.observation)+'</p></article><div class="lens-match-title"><h3>'+(r.matches.length?'Possible heritage matches':'Location not established')+'</h3><span class="small-muted">'+esc(r.catalog_size)+' researched sites · '+esc(r.artifact_count||0)+' detailed artifacts</span></div><p class="small-muted">'+esc(r.context)+'</p>'+r.matches.map(m=>'<article class="lens-match-card"><div class="lens-match-photo photo-slot" aria-label="Site overview photograph, not an artifact match"><span class="mini-shrine"></span></div><div class="lens-match-body"><span class="label">'+(m.photo_similarity==='different'?'Text candidate · visual differences':m.photo_similarity==='distinctive'?'Distinctive photo similarities':m.artifact?'Documented artifact clues':m.match_basis==='photo_comparison'?'Photo comparison · possible match':'Possible catalog match')+'</span><h4>'+esc(m.artifact||m.name)+'</h4>'+(m.artifact?'<p><strong>'+esc(m.name)+'</strong></p>':'')+'<p class="small-muted">'+esc(m.city+' · '+m.region)+'</p><p>'+esc(m.reason)+'</p>'+(m.reference_url?'<a class="lens-reference" href="'+esc(m.reference_url)+'" target="_blank" rel="noopener">Compare source illustration · '+esc(m.reference_label)+' ↗</a>':'')+'<details><summary>Supporting records ('+m.sources.length+')</summary>'+m.sources.map(p=>'<div class="lens-match-source"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.id+' · '+p.title)+' ↗</a><p>'+esc(p.text)+'</p></div>').join('')+'</details><div class="lens-match-actions"><button class="secondary" data-use-context="'+esc(m.site_id)+'" aria-pressed="false">Use as context</button><button class="secondary" data-open-site="'+esc(m.site_id)+'">View site →</button></div></div></article>').join('')+'<p class="note">'+esc(r.warning)+'</p>';
+  output.innerHTML='<article class="record lens-visual"><span class="label">Visual reading · AI interpretation</span><h3>What the photo may show</h3><p>'+esc(r.observation)+'</p></article><div class="lens-match-title"><h3>'+(r.matches.length?'Possible heritage matches':'Location not established')+'</h3><span class="small-muted">'+esc(r.catalog_size)+' researched sites · '+esc(r.artifact_count||0)+' detailed artifacts</span></div><p class="small-muted">'+esc(r.context)+'</p>'+r.matches.map(m=>'<article class="lens-match-card"><div class="lens-match-photo photo-slot" aria-label="Site overview photograph, not an artifact match"><span class="mini-shrine"></span></div><div class="lens-match-body"><span class="label">'+(m.photo_similarity==='different'?'Text candidate · visual differences':m.photo_similarity==='distinctive'?'Distinctive photo similarities':m.artifact?'Documented artifact clues':m.match_basis==='photo_comparison'?'Photo comparison · possible match':'Possible catalog match')+'</span><h4>'+esc(m.artifact||m.name)+'</h4>'+(m.artifact?'<p><strong>'+esc(m.name)+'</strong></p>':'')+'<p class="small-muted">'+esc(m.city+' · '+m.region)+'</p><p>'+esc(m.reason)+(m.translation_unavailable?' <small>(English fallback)</small>':'')+'</p>'+(m.reference_url?'<a class="lens-reference" href="'+esc(m.reference_url)+'" target="_blank" rel="noopener">Compare source illustration · '+esc(m.reference_label)+' ↗</a>':'')+'<details><summary>Supporting records ('+m.sources.length+')</summary>'+m.sources.map(p=>'<div class="lens-match-source"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.id+' · '+p.title)+' ↗</a><p>'+esc(p.text)+'</p></div>').join('')+'</details><div class="lens-match-actions"><button class="secondary" data-use-context="'+esc(m.site_id)+'" aria-pressed="false">Use as context</button><button class="secondary" data-open-site="'+esc(m.site_id)+'">View site →</button></div></div></article>').join('')+'<p class="note">'+esc(r.warning)+'</p>';
   if(r.photo_comparison){
    const pc=r.photo_comparison,section=document.createElement('details');section.className='lens-photo-comparison';section.open=!r.matches.length;
    const labels={distinctive:'Distinctive similarities',general:'Shared subject',different:'Visible differences',unclear:'Unclear'};
-   section.innerHTML='<summary>'+ (pc.status==='compared'?'Compare '+pc.references.length+' reference photos · Gemma 4':'Reference comparison unavailable') +'</summary><p class="small-muted">'+esc(pc.note)+'</p><div class="lens-reference-grid">'+pc.references.map(ref=>'<article class="lens-reference-item"><img src="'+esc(ref.photo.local)+'" alt="'+esc(ref.subject+' at '+ref.name)+'"><div><strong>'+esc(ref.name)+'</strong><p>'+esc(labels[ref.similarity]||ref.subject)+'</p>'+(ref.reason?'<p>'+esc(ref.reason)+'</p>':'')+'<a href="'+esc(ref.photo.source)+'" target="_blank" rel="noopener">'+esc(ref.photo.artist+' · '+ref.photo.license)+' ↗</a><small>Resized photo</small></div></article>').join('')+'</div>';
+   section.innerHTML='<summary>'+ (pc.status==='compared'?'Compare '+pc.references.length+' reference photos · Gemma 4':'Reference comparison unavailable') +'</summary><p class="small-muted">'+esc(pc.note)+'</p><div class="lens-reference-grid">'+pc.references.map(ref=>'<article class="lens-reference-item"><img src="'+esc(ref.photo.local)+'" alt="'+esc(ref.subject+' at '+ref.name)+'"><div><strong>'+esc(ref.name)+'</strong><p>'+esc(labels[ref.similarity]||ref.subject)+'</p>'+(ref.reason?'<p>'+esc(ref.reason)+(ref.translation_unavailable?' <small>(English fallback)</small>':'')+'</p>':'')+'<a href="'+esc(ref.photo.source)+'" target="_blank" rel="noopener">'+esc(ref.photo.artist+' · '+ref.photo.license)+' ↗</a><small>Resized photo</small></div></article>').join('')+'</div>';
    output.querySelector('.lens-match-title').after(section);
   }
   output.querySelectorAll('[data-use-context]').forEach(b=>{const t=data.find(x=>x.id===b.dataset.useContext);const slot=b.closest('.lens-match-card').querySelector('.photo-slot');const ref=r.photo_comparison?.references.find(ref=>ref.site_id===b.dataset.useContext);if(ref?.file){slot.setAttribute('aria-label','Attributed reference photo, not confirmed match');mountPhoto(ref.file,slot)}else if(t?.photos?.[0])mountPhoto(t.photos[0],slot);b.onclick=()=>{chooseLensContext(b.dataset.useContext);$('lensFollowQuestion').focus()}});
@@ -306,7 +322,7 @@ function setupLens(){
   const f=new FormData();f.append('file',lensFile);f.append('temple_id',templeId);f.append('language',$('lensLanguage').value);f.append('question',$('lensQuestion').value.trim()||'What does this photo show? Explain recognizable heritage details and possible identity clues.');f.append('permission','true');f.append('compare_photos',String(templeId==='auto'&&$('lensComparePhotos').checked));
   await action($('analyseLens'),out,async()=>{out.textContent=templeId==='auto'?'Reading the photo and comparing clues with the heritage catalog…':'Reading the photo and retrieving reviewed historical context…';const r=await api('/api/lens',{method:'POST',body:f});if(request!==lensEpoch||!$('lensDialog').open)return;lensResult={...r,templeId};out.textContent=r.providers.join(' → ');renderLensResult(r);});
  };
- $('listenLens').onclick=()=>{const r=lensResult;if(!r)return;const details=r.mode==='auto'?' '+r.context+(r.matches.length?' '+r.matches.map(m=>m.name+': '+m.reason).join(' '):''):' '+r.context;action($('listenLens'),$('lensStatus'),async()=>{const x=await post('/api/speak',{text:(r.observation+details).replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700),language:r.language});if(r!==lensResult||!$('lensDialog').open)return;$('lensAudio').src='data:audio/wav;base64,'+x.audio;$('lensAudio').hidden=false;$('lensStatus').textContent='Bulbul narration ready';try{await $('lensAudio').play()}catch{}})};
+ $('listenLens').onclick=()=>{const r=lensResult;if(!r)return;const details=r.mode==='auto'?(r.matches.length?' '+r.matches.filter(m=>!m.translation_unavailable).map(m=>m.name+': '+m.reason).join(' '):''):' '+r.context;action($('listenLens'),$('lensStatus'),async()=>{const x=await post('/api/speak',{text:stripCitations(r.observation+details).slice(0,1700),language:r.language});if(r!==lensResult||!$('lensDialog').open)return;$('lensAudio').src='data:audio/wav;base64,'+x.audio;$('lensAudio').hidden=false;$('lensStatus').textContent='Bulbul narration ready';try{await $('lensAudio').play()}catch{}})};
  const follow=()=>{const base=lensResult,question=$('lensFollowQuestion').value.trim();if(!base||!question||$('lensFollowAsk').disabled)return;const request=lensEpoch,lang=$('lensLanguage').value;addBubble($('lensTurns'),'user',question);$('lensFollowQuestion').value='';action($('lensFollowAsk'),$('lensFollowStatus'),async()=>{const r=await post('/api/lens/followup',{temple_id:base.templeId,observation:base.original_observation,question,language:lang});if(request!==lensEpoch||!$('lensDialog').open)return;addBubble($('lensTurns'),'assistant',r.answer,r.sources);if(base.templeId!=='auto')appendCitationStatus($('lensTurns').lastElementChild,r.citation_integrity);$('lensFollowStatus').textContent=r.providers.join(' → ')+' · Photo not resent.'})};
  $('lensFollowAsk').onclick=follow;$('lensFollowQuestion').onkeydown=e=>{if(e.key==='Enter')follow()};updateLensScope();
 }
@@ -326,7 +342,7 @@ function setupStory(){
  $('closeStory').onclick=()=>$('storyDialog').close();$('storyDialog').onclose=()=>{$('storyAudio').pause();storyEpoch++};
  $('generateStory').onclick=()=>{if(!storySite)return;const request=++storyEpoch,t=storySite,lang=$('storyLang').value;storyResult=null;$('storyContent').hidden=true;$('storyAudio').pause();action($('generateStory'),$('storyStatus'),async()=>{const r=await post('/api/story',{temple_id:t.id,language:lang});if(request!==storyEpoch||!$('storyDialog').open)return;storyResult=r;$('storyContent').hidden=false;$('storyStatus').textContent=r.providers.join(' → ');$('storyNote').textContent=r.note;$('storySteps').innerHTML=r.chapters.map((c,i)=>'<button class="secondary" data-step="'+i+'">'+esc((i+1)+'. '+c.title)+'</button>').join('');$('storySteps').querySelectorAll('button').forEach(b=>b.onclick=()=>showStoryChapter(Number(b.dataset.step)));const previous=$('storyContent').querySelector('.story-photo'),slot=previous.cloneNode(false);previous.replaceWith(slot);slot.innerHTML='<span class="mini-shrine"></span>';if(t.photos?.[0])mountPhoto(t.photos[0],slot);showStoryChapter(0)})};
  $('storyPrev').onclick=()=>showStoryChapter(storyIndex-1);$('storyNext').onclick=()=>showStoryChapter(storyIndex+1);
- $('storyListen').onclick=()=>{if(!storyResult)return;const r=storyResult,i=storyIndex;action($('storyListen'),$('storyStatus'),async()=>{const a=await post('/api/speak',{text:r.chapters[i].narration.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700),language:r.language});if(r!==storyResult||i!==storyIndex||!$('storyDialog').open)return;$('storyAudio').src='data:audio/wav;base64,'+a.audio;$('storyAudio').hidden=false;$('storyStatus').textContent='Bulbul narration ready';try{await $('storyAudio').play()}catch{}})};
+ $('storyListen').onclick=()=>{if(!storyResult)return;const r=storyResult,i=storyIndex;action($('storyListen'),$('storyStatus'),async()=>{const a=await post('/api/speak',{text:stripCitations(r.chapters[i].narration).slice(0,1700),language:r.language});if(r!==storyResult||i!==storyIndex||!$('storyDialog').open)return;$('storyAudio').src='data:audio/wav;base64,'+a.audio;$('storyAudio').hidden=false;$('storyStatus').textContent='Bulbul narration ready';try{await $('storyAudio').play()}catch{}})};
 }
 
 function renderConnections(t){
@@ -361,14 +377,14 @@ async function askTrail(){
 }
 function setupTrails(){
  $('trailLang').innerHTML=LANGS.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('');
- $('trailAsk').onclick=askTrail;$('trailQuestion').onkeydown=e=>{if(e.key==='Enter')askTrail()};$('trailMic').onclick=()=>startRecording($('trailMic'),$('trailQuestion'),$('trailStatus'));
- $('trailListen').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailListen'),$('trailStatus'),async()=>{const a=await post('/api/speak',{text:r.answer.replace(/\[[A-Z]+\d+\]/g,'').slice(0,1700),language:r.language});if(trailResult!==r)return;$('trailAudio').src='data:audio/wav;base64,'+a.audio;$('trailAudio').hidden=false;try{await $('trailAudio').play()}catch{}$('trailStatus').textContent='Bulbul narration ready'})};
+ $('trailAsk').onclick=askTrail;$('trailQuestion').onkeydown=e=>{if(e.key==='Enter')askTrail()};$('trailMic').onclick=()=>startRecording($('trailMic'),$('trailQuestion'),$('trailStatus'),r=>{if(LANGS.some(([id])=>id===r.language_code))setLanguage(r.language_code)});
+ $('trailListen').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailListen'),$('trailStatus'),async()=>{const a=await post('/api/speak',{text:stripCitations(r.answer).slice(0,1700),language:r.language});if(trailResult!==r)return;$('trailAudio').src='data:audio/wav;base64,'+a.audio;$('trailAudio').hidden=false;try{await $('trailAudio').play()}catch{}$('trailStatus').textContent='Bulbul narration ready'})};
  $('trailReview').onclick=()=>{if(!trailResult)return;const r=trailResult;action($('trailReview'),$('trailReviewOutput'),async()=>{const a=await post('/api/trail/review',{trail_id:r.trail,answer:r.original_answer.slice(0,2000)});if(trailResult!==r)return;renderPrismAssessment($('trailReviewOutput'),a)})};
  if(trails.length)chooseTrail(trails[0].id);
 }
 
 // V13 guided discovery. This state reflects returned outputs, never assumed connectivity.
-const DEMO_PRODUCTS=[["Token Factory","Gemma 4 · image understanding"],["Sarvam 105B","Historical reasoning and map actions"],["Saaras","Voice recognition"],["Sarvam Translate","Regional-language responses"],["Bulbul","Spoken heritage stories"]];
+const DEMO_PRODUCTS=[["Token Factory","Gemma 4 · image understanding"],["Sarvam 105B","Historical reasoning and map actions"],["Saaras","Voice recognition"],["Sarvam Translate","Regional-language responses"],["Bulbul","Spoken heritage stories"],["Sarvam Prism","Evidence support assessment"]];
 const demoOutputs=new Set();
 let sampleEpoch=0,hintTimer=null,hintHandler=null;
 function recordDemoOutput(url,r){
@@ -379,14 +395,15 @@ function recordDemoOutput(url,r){
  if(p.some(x=>x.includes("Translate")))demoOutputs.add("Sarvam Translate");
  if(p.some(x=>x.includes("Saaras"))&&r.transcript)demoOutputs.add("Saaras");
  if(p.some(x=>x.includes("Bulbul"))&&r.audio)demoOutputs.add("Bulbul");
+ if(p.includes("Sarvam Prism")&&["supported","partial","unsupported"].includes(r.assessment))demoOutputs.add("Sarvam Prism");
  if($("demoServices"))renderDemoServices();
 }
 function renderDemoServices(){
- $("demoProgress").textContent=demoOutputs.size?demoOutputs.size+"/5 outputs received":"5 integrations";
+ $("demoProgress").textContent=demoOutputs.size?demoOutputs.size+"/"+DEMO_PRODUCTS.length+" outputs received":DEMO_PRODUCTS.length+" integrations";
  $("demoServices").innerHTML=DEMO_PRODUCTS.map(([name,desc])=>'<li><span><strong>'+esc(name)+'</strong><small>'+esc(desc)+'</small></span><span class="demo-service-state '+(demoOutputs.has(name)?'received':'')+'">'+(demoOutputs.has(name)?'Output received':'Not tried')+'</span></li>').join("");
 }
-function seenHint(key){try{return localStorage.getItem("kshetra-v13-"+key)==="1"}catch{return false}}
-function markHint(key){try{localStorage.setItem("kshetra-v13-"+key,"1")}catch{}}
+function seenHint(key){try{return localStorage.getItem("kshetra-v15-"+key)==="1"}catch{return false}}
+function markHint(key){try{localStorage.setItem("kshetra-v15-"+key,"1")}catch{}}
 function hideHint(){clearTimeout(hintTimer);$("discoveryHint").hidden=true;hintHandler=null}
 function showHint(key,title,text,action,fn){
  if(seenHint(key)||!$("discoveryHint").hidden||document.querySelector("dialog[open]"))return;
@@ -403,14 +420,15 @@ function setupDemo(){
  $("hintClose").onclick=hideHint;$("hintAction").onclick=()=>{const fn=hintHandler;hideHint();fn?.()};
  renderDemoServices();
  document.querySelectorAll("[data-demo-action]").forEach(b=>b.onclick=()=>runDemoAction(b.dataset.demoAction));
- if(activeView==="atlas")setTimeout(()=>{if(activeView==="atlas")showHint("welcome","New to Kshetra?","Try the Sarvam-powered guide, voice, image discovery and stories.","Try demo",showDemo)},700);
+ if(activeView==="atlas")setTimeout(()=>{if(activeView==="atlas")showHint("welcome","Explore in 11 languages","Choose English, Telugu, Hindi, Tamil and more for AI answers and audio. Try Lens, voice and Prism in the demo.","Try demo",showDemo)},700);
 }
 function runDemoAction(step){
  $("demoDialog").close();hideHint();
  const t=data.find(t=>t.id==="ramappa");
  if(step==="lens"){openLens();loadLensSample("nandi");return}
- if(step==="map"){$("navGuide").click();$("mapLang").value="en-IN";$("smartQuery").value="Show Shiva temples in Telangana";$("searchStatus").textContent="Press Explore, or record your own question.";return}
- if(step==="telugu"&&t){goToTemple(t);$("lang").value="te-IN";preferredLang="te-IN";$("mapLang").value="te-IN";$("question").value="రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?";$("question").focus();return}
+ if(step==="map"){$("navGuide").click();setLanguage("en-IN");$("smartQuery").value="Show Shiva temples in Telangana";$("searchStatus").textContent="Press Explore, or record your own question.";return}
+ if(step==="telugu"&&t){goToTemple(t);setLanguage("te-IN");$("question").value="రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?";$("question").focus();return}
+ if(step==="prism"&&t){goToTemple(t);setLanguage("en-IN");$("question").value="What makes Ramappa Temple architecturally unique?";$("answer").textContent="Press Ask, then select Check with Prism below the answer to assess its historical support."; $("question").focus();return}
  if(step==="story"&&t){goToTemple(t);openStory(t);return}
  if(step==="trail"){location.hash="connections";route();const trail=trails.find(t=>t.id==="kakatiya");if(trail){chooseTrail(trail.id);$("trailQuestion").value="What connects these sites?"}return}
 }

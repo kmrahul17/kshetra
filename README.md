@@ -167,3 +167,22 @@ UI polish includes compact map camera controls, a desktop guide with a visible c
 
 ### Redeploy on Render
 Before pushing, configure `SARVAM_API_KEY` privately and choose the access mode above. Keep the existing start command `uvicorn app:APP --host 0.0.0.0 --port $PORT` (single worker). Verify each feature with a fresh private/incognito browser, including Telugu, Lens, audio, and the access settings; monitor the Sarvam balance. Do not share your API key or access code in the repository.
+
+## V15 — multilingual reliability and guided Prism
+
+- Shared, persistent language selection across temple chat, map guide, Lens, trails, story journeys and audio tours. English UI; AI answers and narration are selectable in English plus ten Indian languages. A dismissible first-visit hint highlights this. Voice questions can match the detected language in the temple guide and trails; the map retains its existing opt-in setting.
+- Native-script input uses explicit source language codes for unique scripts (including Telugu). Shared Devanagari and mixed Indic scripts use Mayura's auto detection, not unsupported auto detection on Sarvam Translate v1. Output translation continues to use Sarvam Translate v1. No automatic paid retries.
+- Grouped references such as `[R1, R2; R3]` are validated for all evidence-backed answer routes and omitted from speech where possible. Citation identifiers are not a factual verification.
+- A sixth guided demo step makes Prism discoverable. Press Ask on the prefilled Ramappa question and then Check with Prism. This is an optional, separate request reviewing claims against the supplied records, not a claim of independent historical verification.
+- Offline multilingual tests exercise all 11 language codes with mocked Sarvam responses across the temple, map, trail, Lens, story and narration endpoints. They do not establish live provider availability or translation/audio quality.
+
+### Final language smoke test (optional paid live calls)
+Start the app locally with your private key configured. Run:
+
+```bash
+python check_languages.py --live --languages te-IN hi-IN ta-IN
+python check_languages.py --live --languages te-IN --audio --full
+python check_languages.py --live
+```
+
+The final command checks all 11 temple Q&A languages; `--audio` adds speech and `--full` adds more routes (maximum three languages per full run). The script uses the running app's existing budget and stops on 429. It does not retry. Start with Telugu to conserve credits. Read the returned snippets and listen manually; an HTTP success is not proof of language quality. Test Lens photo upload and live microphone separately in the browser. The live V14 Telugu request returned 400, while English and Prism returned results. V15 requires live retesting after deployment.

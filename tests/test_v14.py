@@ -17,7 +17,7 @@ class V14(unittest.TestCase):
             r=self.client.post("/api/ask",json={"temple_id":"ramappa","question":"రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?","language":"te-IN"})
             self.assertEqual(r.status_code,200)
             self.assertEqual(chat.call_args.args[1]["question"],"What is special about Ramappa Temple?")
-            self.assertEqual(translation.call_args.args[1]["source_language_code"],"auto")
+            self.assertEqual(translation.call_args.args[1]["source_language_code"],"te-IN")
             self.assertEqual(r.json()["sources"][0]["id"],"R2")
     def test_english_skips_extra_translation(self):
         with patch("app.call") as provider:

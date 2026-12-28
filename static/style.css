@@ -179,3 +179,11 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em}
 .prism-verdict.partial{background:#f0e3c7;color:#765321}
 .prism-verdict.unsupported{background:#f3dcd5;color:#973d30}
 .assessment small,#trailReviewOutput small{display:block;font-size:11px;color:#776a57}
+
+/* V15: persistent, compact language selector and one-time multilingual discovery hint. */
+.global-language{display:inline-flex;align-items:center;gap:5px;min-width:0;padding:0 7px;border:1px solid #dacbb2;border-radius:20px;background:#f7f1e4;color:#875c36;font-size:12px;white-space:nowrap}
+.global-language>span{font-weight:600;letter-spacing:.02em}
+.global-language select{width:112px;max-width:100%;border:0;background:transparent;font:500 11px var(--sans);color:#493a2a;padding:7px 4px;outline-offset:2px}
+.global-language select:focus-visible{outline:2px solid #9b4932}
+@media(max-width:1180px){.header-actions .status{display:none}}
+@media(max-width:850px){.global-language select{width:93px;font-size:10px}.global-language{padding:0 4px;gap:2px}.global-language>span{font-size:10px}}

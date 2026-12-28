@@ -320,7 +320,7 @@ class API(unittest.TestCase):
             r=self.client.post("/api/story",json={"temple_id":"ramappa","language":"te-IN"})
             self.assertEqual(r.status_code,200);self.assertEqual(len(r.json()["chapters"]),2)
             self.assertEqual(r.json()["chapters"][1]["sources"][0]["id"],"R2")
-            self.assertEqual(translate.call_count,2)
+            self.assertEqual(translate.call_count,4)
             self.assertIn("Sarvam Translate",r.json()["providers"])
             self.assertEqual(chat.call_count,1)
     def test_story_rejects_unrelated_sources(self):
