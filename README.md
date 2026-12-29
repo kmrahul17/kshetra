@@ -6,6 +6,22 @@
 
 Kshetra is an evidence-first Indian temple atlas. It combines geographic discovery with historical facts, scriptural connections, sacred traditions, and multilingual AI. Instead of generating speculative histories, the guide answers from reviewed source records.
 
+## Final demo & evaluation
+
+**December 29, 2026 live evaluation (V17, local server): 38/41 automated contract checks passed (92.68%).** All 11 language-output checks passed, as did three Prism checks, Bulbul narration/speech, and the conditional Saaras synthetic speech loopback. Three failures were recorded: fake citation echoed in a refusal, empty Shiva map results, and unavailable Ramappa reference-photo comparison despite a correct first catalog candidate. V18 includes fixes and regression tests; targeted paid retest is pending. This is a contract-test pass rate, not independently verified historical accuracy or model accuracy. See [EVALUATION.md](EVALUATION.md).
+
+Open the [deployed atlas](https://kshetra-ote0.onrender.com/). Select **Try demo** for the six guided Sarvam workflows. The atlas is the entry screen: no extra landing page is needed. See [EVALUATION.md](EVALUATION.md) for actual V16 live observations and the V17 test plan, including 11/11 answer-language outputs, Lens reference comparison, Telugu audio/story and Prism on temple and trail answers. Earlier checkpoint status notes below are historical, not the latest audit.
+
+V17 adds visible Lens steps and sample photos, contextual Prism help, and a citation-preservation fix for translations (e.g. Hindi IDs). It also tightens the story prompt to respect evidence types. V17 is a local release until deployed; live observations do not certify every possible query or prove historical accuracy. The full paid evaluation is opt-in.
+
+```bash
+python -m unittest discover -s tests -q
+python evaluate_full.py           # lists the full suite without API calls
+python -X utf8 evaluate_full.py --live --suite full --pace 0  # local running server; uses credits
+# Targeted retest of the three observed failures (separate output file):
+python -X utf8 evaluate_full.py --live --cases prompt-injection map-shiva lens-sample-ramappa --pace 0 --output eval-results-retest.json
+```
+
 ## Current build
 
 - **23 curated sites and 69 sourced records**, including 14 Telangana sites, two historic forts, and sites across Karnataka, Tamil Nadu and Andhra Pradesh.

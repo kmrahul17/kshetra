@@ -160,6 +160,19 @@ class API(unittest.TestCase):
             self.assertEqual(r.json()["sources"][0]["id"],"R1")
             self.assertEqual(len(mocked.call_args.args[1]["temples"]),14)
             self.assertEqual(len(mocked.call_args.args[1]["history"]),1)
+    def test_atlas_explicit_deity_search_recovers_empty_model_result(self):
+        with patch("app.chat",return_value='{"action":"search","ids":[],"answer":"No matching sites"}'):
+            r=self.client.post("/api/atlas/chat",json={"question":"Show Shiva temples in Telangana","city":"telangana"}).json()
+            self.assertEqual(set(r["ids"]),{"keesara","ramappa","thousand","vemulawada","alampur"})
+            self.assertTrue(r["catalog_filter_applied"])
+            self.assertIn("5 matching sites",r["answer"])
+            r=self.client.post("/api/atlas/chat",json={"question":"List Vishnu temples in Telangana","city":"telangana"}).json()
+            self.assertEqual(r["ids"],["thousand"])
+            r=self.client.post("/api/atlas/chat",json={"question":"List Shiva temples in Tamil Nadu","city":"telangana"}).json()
+            self.assertEqual(r["ids"],[])
+    def test_complex_deity_queries_not_overridden(self):
+        for question in ("Show Shiva temples in Telangana built after 1200","Compare Shiva temples in Telangana","Show Shiva temples in Atlantis"):
+            self.assertIsNone(app.explicit_deity_search(question,app.DATA))
     def test_atlas_chat_rejects_invalid_actions(self):
         with patch("app.chat",return_value='{"action":"execute","ids":[],"answer":"bad"}'):
             self.assertEqual(self.client.post("/api/atlas/chat",json={"question":"bad"}).status_code,502)
@@ -231,6 +244,12 @@ class API(unittest.TestCase):
         with patch("app.PHOTO_REFS",{"lepakshi":[ref]}):
             refs=app.photo_shortlist("A rare sample motif carved in stone.",[])
         self.assertEqual([r["site_id"] for r in refs],["lepakshi"])
+    def test_reference_shortlist_handles_generic_plural_bracket_description(self):
+        obs="The image shows two carved stone brackets supporting a ceiling. These figures are possible interpretations of celestial nymphs (apsaras)."
+        refs=app.photo_shortlist(obs,[])
+        self.assertTrue(refs)
+        self.assertTrue(all(r["site_id"]=="ramappa" for r in refs))
+        self.assertEqual(app.photo_shortlist("A flat blue rectangle",[]),[])
     def test_lens_catalog_failure_not_marked_as_success(self):
         obs="Dark stone female dancer on a pillar, arms lifted above her head, one leg raised and two figures at her feet."
         with patch("app.call",return_value={"choices":[{"message":{"content":obs}}]}),patch("app.chat",side_effect=app.HTTPException(429,"Budget reached")):
@@ -308,9 +327,11 @@ class API(unittest.TestCase):
     def test_citation_integrity_unknown_and_uncited(self):
         with patch("app.chat",return_value="Claim [R1] and [FAKE99]."):
             r=self.client.post("/api/ask",json={"temple_id":"ramappa","question":"history"}).json()
-            self.assertEqual(r["citation_integrity"]["status"],"unknown_ids")
-            self.assertEqual(r["citation_integrity"]["unknown_ids"],["FAKE99"])
-            self.assertEqual([p["id"] for p in r["sources"]],["R1"])
+            self.assertTrue(r["answer_withheld"])
+            self.assertEqual(r["citation_integrity"]["status"],"no_citations")
+            self.assertEqual(r["sources"],[])
+            self.assertNotIn("FAKE99",r["original_answer"])
+            self.assertNotIn("Claim",r["answer"])
         with patch("app.chat",return_value="The supplied sources do not establish this."):
             r=self.client.post("/api/ask",json={"temple_id":"ramappa","question":"unknown verse"}).json()
             self.assertEqual(r["citation_integrity"]["status"],"no_citations")

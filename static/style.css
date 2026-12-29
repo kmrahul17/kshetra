@@ -331,3 +331,11 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em}
  .lens-match-photo{height:125px;min-height:0}
  .trail-sites{grid-template-columns:1fr}
 }
+
+/* V17: contextual guidance, not an extra landing page. */
+.lens-workflow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:10px 12px;background:#f1e8d7;border:1px solid #ddceb4;border-radius:10px;color:#66513a;font-size:12px}
+.lens-workflow span{display:flex;align-items:center;gap:6px;flex:1;min-width:145px}
+.lens-workflow b{display:grid;place-items:center;border:1px solid #cdb68f;background:#fcf6e9;color:#8c422f;border-radius:50%;width:22px;height:22px;flex:none;font-size:11px}
+.prism-help{font-size:inherit;padding:2px 5px;text-decoration:underline;text-underline-offset:3px;color:#8c422f;white-space:nowrap}
+.prism-help-text{font-size:12px;line-height:1.5;color:#66513a;background:#f4ead8;border:1px solid #decfb8;padding:9px 11px;border-radius:8px;margin:6px 0}
+@media(max-width:850px){.lens-workflow{display:grid;gap:6px;margin:8px 0 12px}.lens-workflow span{min-width:0}.prism-help{min-height:32px}}

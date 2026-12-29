@@ -7,3 +7,6 @@ parsed-*.json
 draft-*.json
 
 eval-results*.json
+
+# Local targeted evaluation results
+eval-results-retest.json

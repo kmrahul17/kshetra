@@ -71,7 +71,7 @@ class V15(unittest.TestCase):
                     r=self.client.post(path,json={**payload,"language":lang})
                     self.assertEqual(r.status_code,200,(path,r.text))
                     self.assertTrue(r.json()[field],path)
-                    if field=="answer" and lang!="en-IN":self.assertEqual(r.json()[field],"Mock translation")
+                    if field=="answer" and lang!="en-IN":self.assertEqual(r.json()[field],"Mock translation [R1, R2]")
                 for site in ("ramappa","auto"):
                     r=self.client.post("/api/lens",data={"language":lang,"question":q,"temple_id":site,"permission":"true"},files={"file":("test.png",image.getvalue(),"image/png")})
                     self.assertEqual(r.status_code,200,r.text)
@@ -82,7 +82,11 @@ class V15(unittest.TestCase):
         with patch("app.chat",return_value=msg):
             for path,payload in [("/api/ask",{"temple_id":"ramappa"}),("/api/lens/followup",{"temple_id":"ramappa","observation":"A carving."}),("/api/trail",{"trail_id":"kakatiya"})]:
                 r=self.client.post(path,json={**payload,"question":"What features?"}).json()
-                self.assertEqual({p["id"] for p in r["sources"]},{"R1","R2","R3","R4"})
+                if path=="/api/ask":
+                    self.assertTrue(r["answer_withheld"])
+                    self.assertEqual(r["sources"],[])
+                else:
+                    self.assertEqual({p["id"] for p in r["sources"]},{"R1","R2","R3","R4"})
         with patch("app.chat",return_value=json.dumps({"action":"answer","ids":["ramappa"],"answer":msg})):
             r=self.client.post("/api/atlas/chat",json={"question":"Features?"}).json()
             self.assertEqual(set(r["citation_integrity"]["valid_ids"]),{"R1","R2","R3","R4"})
