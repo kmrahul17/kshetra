@@ -14,7 +14,15 @@ const ctx=vm.createContext({
 });
 vm.runInContext(source,ctx);
 (async()=>{
- vm.runInContext('setupDemo();showDemo()',ctx);assert.equal($('demoDialog').open,true);assert.equal($('demoProgress').textContent,'6 integrations');
+ vm.runInContext('setupDemo();offerWelcomeDemo()',ctx);assert.equal($('demoDialog').open,true);assert.equal($('demoProgress').textContent,'6 integrations');
+ assert.equal(memory.get('kshetra-v15-welcome-v19'),'1');
+ $('demoExplore').onclick();assert.equal($('demoDialog').open,false);
+ vm.runInContext('offerWelcomeDemo()',ctx);assert.equal($('demoDialog').open,false,'No repeated popup in the same session');
+ vm.runInContext('welcomeShown=false;offerWelcomeDemo()',ctx);assert.equal($('demoDialog').open,false,'No popup after saved first visit');
+ $('navDemo').onclick();assert.equal($('demoDialog').open,true,'Manual guide remains available');
+ const html=fs.readFileSync(path.join(__dirname,'../static/index.html'),'utf8');
+ assert.match(html,/As a resident of Telangana/);assert.match(html,/id="demoExplore"/);
+ const fullJs=fs.readFileSync(path.join(__dirname,'../static/app.js'),'utf8');assert.match(fullJs,/title="Kshetra Lens"/);assert.match(fullJs,/preview-listen-icon/);
  vm.runInContext('recordDemoOutput("/api/status",{key_configured:true});',ctx);assert.equal($('demoProgress').textContent,'6 integrations');
  vm.runInContext('recordDemoOutput("/api/lens",{observation:"A sculpture",providers:["Gemma 4 via Sarvam Token Factory"]})',ctx);assert.equal($('demoProgress').textContent,'1/6 outputs received');
  vm.runInContext('recordDemoOutput("/api/ask",{providers:["Sarvam 105B Conversations","Sarvam Translate"]})',ctx);assert.equal($('demoProgress').textContent,'3/6 outputs received');

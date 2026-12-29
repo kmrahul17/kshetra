@@ -251,7 +251,7 @@ function renderTimeline(){
   $('smartMic').onclick=()=>{$('mapGuide').hidden=false;startRecording($('smartMic'),$('smartQuery'),$('searchStatus'),r=>{mapVoice=true;if($('mapMatch').checked&&LANGS.some(([id])=>id===r.language_code)){setLanguage(r.language_code);}})};
   $('clearSearch').onclick=()=>{smartIds=null;$('smartQuery').value='';$('coverage').value='all';$('clearSearch').hidden=true;$('searchStatus').textContent='AI search cleared.';renderList();fitCity()};
   $('timelineFilter').onchange=renderTimeline;setupLens();setupTrails();setupStory();setupLanguage();setupDemo();
-  changeCity();renderTimeline();window.addEventListener('hashchange',route);route();if(activeView==='atlas'&&selectedCurated().length)select(selectedCurated().find(t=>t.id==='ramappa')||selectedCurated()[0],false);
+  changeCity();renderTimeline();window.addEventListener('hashchange',route);route();if(activeView==='atlas'&&selectedCurated().length)select(selectedCurated().find(t=>t.id==='ramappa')||selectedCurated()[0],false);offerWelcomeDemo();
   const syncMobile=()=>{$('mobileBrowse').hidden=!mobileLayout()};
   syncMobile();const mobileMedia=matchMedia('(max-width: 850px)');mobileMedia.addEventListener?.('change',syncMobile);
   $('mobileBrowse').onclick=()=>{if($('explore').classList.contains('directory-collapsed'))$('collapseDirectory').click();revealOnMobile($('siteDirectory'),'start');};
@@ -279,7 +279,7 @@ async function mountPhoto(name,slot,thumb=false){
 }
 function renderPreview(t){
  const el=$('preview');el.hidden=false;
- el.innerHTML='<div class="preview-image"><div class="photo-slot" aria-label="Illustrative placeholder until credited photograph loads"><span class="mini-shrine"></span></div><button class="preview-close" aria-label="Close preview">×</button><div class="preview-heading"><h3>'+esc(t.name)+'</h3><p>'+esc(t.city+', '+(t.region||''))+'</p></div></div><div class="preview-body"><div class="card-tags"><span class="tag">'+esc(t.kind==='location'?'Mapped location':t.period)+'</span><span class="tag deity">'+esc(t.kind==='heritage'?'Historic monument':t.deity||'Unknown')+'</span></div><p>'+esc(t.kind==='location'?'Map listing only. Historical details are not verified.':t.summary)+'</p><div class="preview-actions">'+(t.kind!=='location'?'<button id="previewListen" class="secondary">◖ Listen</button><button id="previewLens" class="secondary" aria-label="Kshetra Lens">✧</button>':'')+'<button id="previewRead">Read More →</button></div><p id="previewStatus" class="small-muted" role="status"></p><audio id="previewAudio" controls hidden></audio></div>';
+ el.innerHTML='<div class="preview-image"><div class="photo-slot" aria-label="Illustrative placeholder until credited photograph loads"><span class="mini-shrine"></span></div><button class="preview-close" aria-label="Close preview">×</button><div class="preview-heading"><h3>'+esc(t.name)+'</h3><p>'+esc(t.city+', '+(t.region||''))+'</p></div></div><div class="preview-body"><div class="card-tags"><span class="tag">'+esc(t.kind==='location'?'Mapped location':t.period)+'</span><span class="tag deity">'+esc(t.kind==='heritage'?'Historic monument':t.deity||'Unknown')+'</span></div><p>'+esc(t.kind==='location'?'Map listing only. Historical details are not verified.':t.summary)+'</p><div class="preview-actions">'+(t.kind!=='location'?'<button id="previewListen" class="secondary"><span class="preview-listen-icon" aria-hidden="true">🔊</span> Listen</button><button id="previewLens" class="secondary" aria-label="Kshetra Lens" title="Kshetra Lens">✧</button>':'')+'<button id="previewRead">Read More →</button></div><p id="previewStatus" class="small-muted" role="status"></p><audio id="previewAudio" controls hidden></audio></div>';
  el.querySelector('.preview-close').onclick=()=>{el.hidden=true;$('previewAudio').pause();map?.draw()};
  $('previewRead').onclick=openProfile;if(t.photos?.[0])mountPhoto(t.photos[0],el.querySelector('.photo-slot'));
  if($('previewLens'))$('previewLens').onclick=()=>openLens(t.id);
@@ -397,7 +397,7 @@ function setupTrails(){
 // V13 guided discovery. This state reflects returned outputs, never assumed connectivity.
 const DEMO_PRODUCTS=[["Token Factory","Gemma 4 · image understanding"],["Sarvam 105B","Historical reasoning and map actions"],["Saaras","Voice recognition"],["Sarvam Translate","Regional-language responses"],["Bulbul","Spoken heritage stories"],["Sarvam Prism","Evidence support assessment"]];
 const demoOutputs=new Set();
-let sampleEpoch=0,hintTimer=null,hintHandler=null;
+let sampleEpoch=0,hintTimer=null,hintHandler=null,welcomeShown=false;
 function recordDemoOutput(url,r){
  if(!r||typeof r!=="object")return;
  const p=[...(Array.isArray(r.providers)?r.providers:[]),r.provider||""].filter(x=>typeof x==="string");
@@ -425,13 +425,20 @@ function offerTempleHint(t){
  if(activeView!=="atlas"||!t||!$("demoDialog")||!seenHint("welcome"))return;
  showHint("temple","Explore in your language","Open the temple guide for source-backed history and audio.", "Open guide",()=>{goToTemple(t)});
 }
-function showDemo(){hideHint();renderDemoServices();$("demoApiStatus").textContent=$("status").textContent;if(!$("demoDialog").open)$("demoDialog").showModal()}
+function showDemo(){hideHint();renderDemoServices();$("demoApiStatus").textContent=$("status").textContent;if(!$("demoDialog").open)$("demoDialog").showModal();welcomeShown=true;markHint("welcome-v19");markHint("welcome")}
+function offerWelcomeDemo(){
+ // Only the first visit to the atlas, never each navigation or reload.
+ // No paid requests are triggered by opening the guide.
+ if(activeView!=="atlas"||welcomeShown||seenHint("welcome-v19")||document.querySelector("dialog[open]"))return;
+ showDemo();
+}
 function setupDemo(){
  $("navDemo").onclick=showDemo;$("atlasPowered").onclick=showDemo;$("closeDemo").onclick=()=>$("demoDialog").close();
+ $("demoExplore").onclick=()=>{$("demoDialog").close();if(activeView!=="atlas"){location.hash="explore";route()}};
  $("hintClose").onclick=hideHint;$("hintAction").onclick=()=>{const fn=hintHandler;hideHint();fn?.()};
  renderDemoServices();
  document.querySelectorAll("[data-demo-action]").forEach(b=>b.onclick=()=>runDemoAction(b.dataset.demoAction));
- if(activeView==="atlas")setTimeout(()=>{if(activeView==="atlas")showHint("welcome","Explore in 11 languages","Choose English, Telugu, Hindi, Tamil and more for AI answers and audio. Try Lens, voice and Prism in the demo.","Try demo",showDemo)},700);
+
 }
 function runDemoAction(step){
  $("demoDialog").close();hideHint();
@@ -439,7 +446,7 @@ function runDemoAction(step){
  if(step==="lens"){openLens();loadLensSample("nandi");return}
  if(step==="map"){$("navGuide").click();setLanguage("en-IN");$("smartQuery").value="Show Shiva temples in Telangana";$("searchStatus").textContent="Press Explore, or record your own question.";return}
  if(step==="telugu"&&t){goToTemple(t);setLanguage("te-IN");$("question").value="రామప్ప ఆలయం ప్రత్యేకత ఏమిటి?";if(!mobileLayout())$("question").focus();return}
- if(step==="prism"&&t){goToTemple(t);setLanguage("en-IN");$("question").value="What makes Ramappa Temple architecturally unique?";$("answer").textContent="Press Ask, then select Check with Prism below the answer to assess its historical support."; if(!mobileLayout())$("question").focus();return}
+ if(step==="prism"&&t){goToTemple(t);setLanguage("en-IN");$("question").value="Why does Ramappa Temple use lightweight bricks in its roof?";$("answer").textContent="Press Ask, then select Check with Prism below the answer to assess its historical support."; if(!mobileLayout())$("question").focus();return}
  if(step==="story"&&t){goToTemple(t);openStory(t);return}
  if(step==="trail"){location.hash="connections";route();const trail=trails.find(t=>t.id==="kakatiya");if(trail){chooseTrail(trail.id);$("trailQuestion").value="What connects these sites?"}return}
 }

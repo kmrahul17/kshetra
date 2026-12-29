@@ -339,3 +339,26 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em}
 .prism-help{font-size:inherit;padding:2px 5px;text-decoration:underline;text-underline-offset:3px;color:#8c422f;white-space:nowrap}
 .prism-help-text{font-size:12px;line-height:1.5;color:#66513a;background:#f4ead8;border:1px solid #decfb8;padding:9px 11px;border-radius:8px;margin:6px 0}
 @media(max-width:850px){.lens-workflow{display:grid;gap:6px;margin:8px 0 12px}.lens-workflow span{min-width:0}.prism-help{min-height:32px}}
+
+
+/* V19: first-visit guide, shared with the existing Try demo entry. */
+.demo-dialog{width:min(690px,calc(100% - 24px));max-height:90dvh}
+.demo-dialog .lens-head p:not(.kicker){font-size:14px;line-height:1.55}
+.demo-dialog .demo-language-note{margin-top:7px;color:var(--muted);font-size:12px!important}
+.demo-dialog .demo-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.demo-dialog .demo-step{min-height:70px;grid-template-columns:34px minmax(0,1fr) 12px;padding:9px;gap:9px}
+.demo-dialog .demo-step-icon{width:34px;height:34px;font-size:18px}
+.demo-dialog .demo-step:focus-visible,.demo-dialog button:focus-visible,#previewLens:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.demo-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-footer p{margin:0;line-height:1.5;max-width:320px}
+.demo-footer button{flex:none;min-height:44px}
+#previewListen{display:flex;align-items:center;justify-content:center;gap:5px}
+.preview-listen-icon{font-size:15px;line-height:1}
+#previewLens{position:relative}
+@media(max-width:520px){
+ .demo-dialog{padding:14px;max-height:calc(100dvh - 24px)}
+ .demo-dialog .demo-steps{grid-template-columns:1fr;gap:6px}
+ .demo-dialog .demo-step{min-height:53px;padding:7px}
+ .demo-footer{flex-direction:column;align-items:stretch;gap:8px}
+ .demo-footer p{max-width:none}
+}
